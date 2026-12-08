@@ -9,3 +9,6 @@ assets/official/bhu-bharati-seal.png
 assets/official/cm-revanth-reddy.jpg
 assets/official/minister-ponguleti.jpg
 assets/video/telangana-film-720p.webm
+
+.vercel
+.env*
