@@ -493,13 +493,16 @@ html.a-cur a,html.a-cur button,html.a-cur summary,html.a-cur select,html.a-cur l
 @media (max-width:420px){.asec-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ───── unofficial-concept notice ───── */
-.concept{position:fixed;left:0;right:0;bottom:0;z-index:100;min-height:36px;display:flex;align-items:center;justify-content:center;padding:6px 16px;background:#FFC107;color:#150202;font-size:.8125rem;font-weight:600;line-height:1.4;text-align:center}
-.concept a{color:#150202;margin-left:6px;text-decoration:underline}
-body{padding-bottom:36px}
+.concept{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:100;width:max-content;max-width:calc(100% - 24px);min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 24px;border-radius:999px;background:linear-gradient(135deg,rgba(45,52,104,.76),rgba(22,26,54,.7));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(8,10,28,.28);color:#fff;font-size:.8125rem;font-weight:500;line-height:1.45;text-align:center;text-shadow:0 1px 8px rgba(8,10,28,.45)}
+.concept::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#FFC107;box-shadow:0 0 0 4px rgba(255,193,7,.25)}
+.concept a{color:#fff;font-weight:600;margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.concept :focus-visible{outline-color:#fff}
+body{padding-bottom:0}
+footer.site .credits{padding-bottom:96px}
 .hero-in{padding-bottom:clamp(64px,6vw,80px)!important}
-.totop{bottom:52px!important}
+.totop{bottom:76px!important}
 .a11y{bottom:0}
-@media print{.concept{position:static}}
+@media print{.concept{position:static;transform:none;color:#000;background:#fff;text-shadow:none}}
 
 /* ───── slow scroll reveal ───── */
 .js .rv{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.6s var(--ease) var(--d,0s),transform 2s var(--ease) var(--d,0s)}
@@ -575,6 +578,65 @@ html.still .mf .w{color:var(--navy)}
   .js .mf .w{color:var(--navy)}
 }
 @media print{.hdr,.menu,.totop,footer .f-word,.cat-ctrl{display:none}.hero{min-height:0;color:#000}.hero::after,.hero .bg{display:none}.hero h1{color:#000}}
+
+/* ───── responsive pass (kept last so it wins) [GIGW-A17 reflow, UX4G touch targets] ───── */
+.f-lock{flex-wrap:wrap}
+@media (max-width:1100px){
+  .why-grid{grid-template-columns:1fr}
+  .why-head{grid-column:1;grid-row:auto;position:static;text-align:left}
+  .why-head .rule{flex-direction:row}
+  .why-head .lead{margin-left:0;text-align:left}
+  .why-cards{grid-column:1;grid-row:auto;margin-top:48px;max-width:none}
+  .why-cards .wcard:nth-child(n){margin-left:0;width:100%;max-width:820px}
+  .frame{margin:0 auto;width:100%}
+  .f-lock b{flex-basis:100%}
+}
+@media (max-width:900px){
+  .menu-b{justify-content:center;gap:0}
+  .hero h1{margin-bottom:18px}
+  .hero-card{margin-top:0}
+  .hero h1 .it{padding-left:clamp(0px,9vw,80px)}
+}
+@media (max-width:560px){
+  .hdr>.wrap{padding:0 14px;gap:10px}
+  .lockup{gap:8px}
+  .lockup img{width:40px;height:40px}
+  .h-right{gap:6px}
+  .hbtn{height:44px;min-width:44px}
+  .menu-b{width:44px}
+  .hbtn.user{width:44px;height:44px}
+  /* text size lives in the accessibility panel ("Bigger text") on phones */
+  .h-right .hw:first-of-type{display:none}
+  .pop{position:fixed;left:14px;right:14px;top:calc(var(--hh) + 4px);min-width:0}
+  .hero-in{padding-top:calc(var(--hh) + 16px)}
+  .hero h1 .it{padding-left:0}
+  .hero-card .btns .b{flex:1 1 100%}
+  .rail li{flex-basis:min(82vw,360px)}
+  .card{min-height:520px}
+  .q-act{width:100%}
+  footer nav a{padding:10px 0}
+  .f-pol{gap:2px 20px}
+  .f-pol a{padding:10px 0}
+  .concept{width:calc(100% - 20px);bottom:10px;border-radius:16px;padding:8px 14px;font-size:.75rem}
+  .totop{bottom:84px!important;width:48px;height:48px}
+  /* circle diagram: room for the label, and numbers that stay readable when scaled down */
+  .frame{aspect-ratio:1/1.08}
+  .frame svg{top:26px;height:calc(100% - 26px)}
+  .frame-cap{top:10px;left:14px;right:14px}
+  .ctr{top:calc(50% + 13px);width:40%}
+  .ctr b{font-size:2.5rem}
+  .ctr span{font-size:.75rem;margin-top:6px}
+  .node text{font-size:25px;letter-spacing:.02em}
+}
+@media (max-width:340px){
+  .hdr>.wrap{padding:0 10px}
+  .lockup img{width:34px;height:34px}
+  .lockup img.bb{margin-left:-6px}
+  .h-right{gap:4px}
+  .hbtn,.hbtn.user,.menu-b{width:42px;min-width:42px;height:42px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .leader{gap:12px;padding:12px}
+}
 </style>
 </head>
 <body>
