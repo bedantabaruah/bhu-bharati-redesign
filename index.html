@@ -214,23 +214,10 @@ html[lang="te"] .q-text{line-height:1.65;font-size:clamp(1.5rem,2.2vw,2.25rem)}
 .q-meta .trk{display:block;color:#fff;font-size:.8125rem}
 .q-sub{display:block;color:#C9CEDF;margin-top:6px;font-size:.9375rem}
 .q-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.q-nav{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease)}
-.q-nav:hover{background:rgba(255,255,255,.12)}
-.q-count{color:#C9CEDF;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
 .qbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;margin-left:12px;border:1px solid rgba(255,255,255,.75);border-radius:8px;color:#fff;text-decoration:none;transition:background .5s var(--ease),color .5s var(--ease)}
 .q-meta a.qbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;line-height:1;white-space:nowrap}
 .qbtn svg{flex:none}
 .qbtn:hover{background:#fff;color:var(--ink)}
-.q-dots{display:flex;align-items:center;gap:4px}
-.q-dots button{width:56px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-.q-dots button::after{content:"";display:block;width:44px;height:4px;border-radius:3px;background:linear-gradient(#fff,#fff) left/0 100% no-repeat,rgba(255,255,255,.35)}
-.q-dots button[aria-pressed="true"]::after{animation:qfill 10s linear forwards}
-@keyframes qfill{to{background-size:100% 100%}}
-.quote.q-hold .q-dots button::after{animation-play-state:paused}
-html.still .q-dots button[aria-pressed="true"]::after{animation:none;background:#fff}
-.q-pp{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .4s var(--ease)}
-.q-pp:hover{background:rgba(255,255,255,.14)}
-.q-full{margin-top:22px;color:#C9CEDF}
 .q-full summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:underline;text-underline-offset:5px}
 .q-full p{line-height:1.85;max-width:72ch;margin:12px 0 0}
 html[lang="te"] .q-orig{display:none}
@@ -561,8 +548,7 @@ html.still .rv-img img,html.still .rule i,html.still .hero h1>span>span{transfor
 html.still .steps li,html.still .leader{opacity:1;transform:none}
 html.still .mf .w{color:var(--navy)}
 @media (prefers-reduced-motion:reduce){
-  .q-dots button[aria-pressed="true"]::after{animation:none;background:#fff}
-  .mq-track{animation:none!important}.mq{overflow-x:auto}
+    .mq-track{animation:none!important}.mq{overflow-x:auto}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv,.js .rv-h,.js .rv-img{opacity:1;transform:none;clip-path:none}
   .js .rv-img img,.js .rule i,.js .hero h1>span>span{transform:none}
@@ -757,9 +743,6 @@ html.still .mf .w{color:var(--navy)}
         <div class="q-meta">
           <div><span class="trk" data-i18n="q_lab">Message on Bhu Bharati</span><span class="q-sub" data-i18n="q_sub">Translated from the Telugu message on the portal</span></div>
           <div class="q-act">
-            <span class="q-count trk" id="q-count" aria-hidden="true">01 / 02</span>
-            <div class="q-dots" id="q-dots" role="group" aria-label="Messages"><button type="button" id="qd0" aria-pressed="true" aria-label="Message 1 of 2: Chief Minister"></button><button type="button" id="qd1" aria-pressed="false" aria-label="Message 2 of 2: Revenue Minister"></button></div>
-            <button class="q-pp" id="q-pp" type="button" aria-pressed="false" aria-label="Pause messages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="q-ppi"><path d="M9 6v12M15 6v12"/></svg></button>
             <a class="qbtn trk" href="https://bhubharati.telangana.gov.in/homePage?lang=en"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span data-i18n="q_src">View source</span></a>
           </div>
         </div>
@@ -983,20 +966,14 @@ html.still .mf .w{color:var(--navy)}
 <button class="totop glass-d" id="totop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <script>
-/* ── messages, from the portal's banner slides (Telugu originals; English translations ours) ── */
+/* ── Chief Minister's message, from the portal's banner slide (Telugu originals; English translations ours) ── */
 const MSG={
  cm:{img:"assets/official/cm-revanth-reddy.png",
   name:{en:"Sri A. Revanth Reddy",te:"శ్రీ ఎ. రేవంత్ రెడ్డి"},role:{en:"Hon’ble Chief Minister, Telangana",te:"గౌరవ ముఖ్యమంత్రి, తెలంగాణ"},
   key:{en:"“I am happy to tell all farmers that Bhu Bharati will work as a permanent solution to long-standing land problems.”",
        te:"“దీర్ఘకాల భూ సమస్యలకు శాశ్వత పరిష్కారంగా ‘భూ భారతి’ పని చేస్తుందని రైతులందరికీ తెలియజేయడానికి సంతోషిస్తున్నాను.”"},
   body:{en:"As promised by the people’s government, a new ROR Act has been made to provide quality services in place of Dharani, which caused many problems. In line with this, we are taking every step so that, through the Bhu Bharati portal, farmers can learn their land details transparently and quickly, and receive facilities such as registrations, mutations and succession records through the Revenue Department.",
-        te:"ప్రజా ప్రభుత్వం ఇచ్చిన మాట ప్రకారం ఎన్నో సమస్యలకు కారణమైన ధరణి స్థానంలో నాణ్యమైన సేవలు అందించడానికి కొత్త ఆర్ఓఆర్ చట్టం చేసింది. ఈ విధానానికి అనుగుణంగా ‘భూ భారతి’ పోర్టల్ ద్వారా రైతులు పారదర్శకంగా, వేగవంతంగా తమ భూ వివరాలను తెలుసుకోవడంతో పాటు రిజిస్ట్రేషన్లు, మ్యుటేషన్లు, వారసత్వ నమోదు లాంటి సౌకర్యాలను రెవెన్యూ శాఖ ద్వారా పొందడానికి అన్ని చర్యలు చేపడుతున్నాం."}},
- rm:{img:"assets/official/minister-ponguleti-official.jpg",
-  name:{en:"Sri Ponguleti Srinivas Reddy",te:"శ్రీ పొంగులేటి శ్రీనివాస రెడ్డి"},role:{en:"Hon’ble Minister for Revenue & Housing, Information & Public Relations",te:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం, సమాచార & పౌర సంబంధాల శాఖ మంత్రి"},
-  key:{en:"“There is no doubt that it gives farmers self-respect along with their land rights.”",
-       te:"“ఇది రైతన్నలకు భూ హక్కులతోపాటు ఆత్మగౌరవాన్ని కూడా కల్పిస్తుందనడంలో సందేహం లేదు.”"},
-  body:{en:"After the people’s government was formed under the leadership of Hon’ble Chief Minister Sri Revanth Reddy, we drafted the Bhu Bharati Act to bring a permanent solution to land problems in the state, and are now implementing it. We consulted many scholars, experts and farmers, and studied the problems faced on the ground in depth. The aim of this Act is to protect land rights, ensure transparency and make transactions simpler. It is a revolutionary programme in the state’s revenue history. We framed the new Bhu Bharati 2025 Act so that no one’s land rights, including those of ordinary farmers, are harmed, and so that transparency is maintained in every matter. As Revenue Minister, I feel my life is blessed to have had the opportunity to be part of this Act, made to solve land problems permanently and to serve future generations.",
-        te:"గౌరవ ముఖ్యమంత్రి శ్రీ రేవంత్ రెడ్డి గారి నాయకత్వంలో ప్రజాప్రభుత్వం ఏర్పడిన తరువాత, రాష్ట్రంలో భూ సమస్యలకు శాశ్వత పరిష్కారం చూపేలా భూ భారతి చట్టాన్ని రూపొందించి అమలు చేసుకుంటున్నాం. అనేకమంది మేధావులు, నిపుణులు, రైతులతో చర్చించి క్షేత్రస్థాయిలో ఎదురవుతున్న సమస్యలను క్షుణ్ణంగా అధ్యయనం చేశాం. భూ హక్కుల పరిరక్షణ, పారదర్శకత, లావాదేవీలను సులభతరం చేయడం ఈ చట్టం యొక్క లక్ష్యం. రాష్ట్ర రెవెన్యూ చరిత్రలోనే ఇది ఒక విప్లవాత్మక కార్యక్రమం. రాష్ట్రంలో సామాన్య రైతాంగంతో పాటు ఏ ఒక్కరికీ తమ భూహక్కులకు ఎటువంటి భంగం వాటిల్లకుండా చూసేందుకు, అన్ని విషయాలలో పారదర్శకత పాటించే విధంగా నూతన భూ-భారతి 2025 చట్టాన్ని రూపొందించాం. భూ సమస్యల శాశ్వత పరిష్కారం చూపేలా భవిష్యత్ తరాలకు ఉపయోగపడేలా రూపొందించిన ఈ భూభారతి చట్టంలో రెవెన్యూ శాఖ మంత్రిగా భాగస్వామ్యం అయ్యే అవకాశం లభించడంతో నా జన్మ ధన్యమైందని భావిస్తున్నాను."}}
+        te:"ప్రజా ప్రభుత్వం ఇచ్చిన మాట ప్రకారం ఎన్నో సమస్యలకు కారణమైన ధరణి స్థానంలో నాణ్యమైన సేవలు అందించడానికి కొత్త ఆర్ఓఆర్ చట్టం చేసింది. ఈ విధానానికి అనుగుణంగా ‘భూ భారతి’ పోర్టల్ ద్వారా రైతులు పారదర్శకంగా, వేగవంతంగా తమ భూ వివరాలను తెలుసుకోవడంతో పాటు రిజిస్ట్రేషన్లు, మ్యుటేషన్లు, వారసత్వ నమోదు లాంటి సౌకర్యాలను రెవెన్యూ శాఖ ద్వారా పొందడానికి అన్ని చర్యలు చేపడుతున్నాం."}}
 };
 
 /* ── the portal's 16 process flows ── */
@@ -1129,32 +1106,13 @@ function paint(){
 }
 
 /* ── messages (quote): Chief Minister, Revenue Minister ── */
-const WHO=['cm','rm'];let qi=0;
-function renderMsg(anim=true){
-  const m=MSG[WHO[qi]],boxes=[$('q-swap'),$('q-who')];
-  const put=()=>{
-    $('q-img').src=m.img;$('q-name').textContent=m.name[lang];$('q-role').textContent=m.role[lang];
-    $('q-text').textContent=m.key[lang].replace(/[“”]/g,'');$('q-text').lang=lang;
-    $('q-body').textContent=m.body[lang];$('q-body').lang=lang;
-    $('q-orig').textContent=m.key.te.replace(/[“”]/g,'')+' '+m.body.te;
-    $('q-count').textContent='0'+(qi+1)+' / 0'+WHO.length;
-  };
-  if(!anim||reduce){put();return}
-  boxes.forEach(b=>b.classList.add('out'));setTimeout(()=>{put();boxes.forEach(b=>b.classList.remove('out'))},450);
+function renderMsg(){
+  const m=MSG.cm;
+  $('q-img').src=m.img;$('q-name').textContent=m.name[lang];$('q-role').textContent=m.role[lang];
+  $('q-text').textContent=m.key[lang].replace(/[“”]/g,'');$('q-text').lang=lang;
+  $('q-body').textContent=m.body[lang];$('q-body').lang=lang;
+  $('q-orig').textContent=m.key.te.replace(/[“”]/g,'')+' '+m.body.te;
 }
-/* messages advance by themselves when the progress bar fills; hover, focus, an open full message or the pause button hold it */
-const qSec=$('message'),qf={h:0,f:0,p:0,d:0};
-const qHold=()=>qSec.classList.toggle('q-hold',!!(qf.h||qf.f||qf.p||qf.d));
-function qSync(){[0,1].forEach(i=>$('qd'+i).setAttribute('aria-pressed',i===qi))}
-const _rm=renderMsg;renderMsg=function(a){_rm(a);qSync()};
-$('q-dots').addEventListener('animationend',e=>{if(e.animationName==='qfill'){qi=(qi+1)%WHO.length;renderMsg()}});
-[0,1].forEach(i=>$('qd'+i).onclick=()=>{if(qi!==i){qi=i;renderMsg()}});
-qSec.addEventListener('mouseenter',()=>{qf.h=1;qHold()});qSec.addEventListener('mouseleave',()=>{qf.h=0;qHold()});
-qSec.addEventListener('focusin',()=>{qf.f=1;qHold()});qSec.addEventListener('focusout',e=>{if(!qSec.contains(e.relatedTarget)){qf.f=0;qHold()}});
-document.querySelector('.q-full').addEventListener('toggle',e=>{qf.d=e.target.open?1:0;qHold()});
-function qPP(){const p=!!qf.p;$('q-pp').setAttribute('aria-pressed',p);$('q-pp').setAttribute('aria-label',lang==='te'?(p?'సందేశాలను కొనసాగించండి':'సందేశాలను ఆపండి'):(p?'Play messages':'Pause messages'));$('q-ppi').innerHTML=p?'<path d="M8 5v14l11-7z" fill="currentColor"/>':'<path d="M9 6v12M15 6v12"/>'}
-$('q-pp').onclick=()=>{qf.p=qf.p?0:1;qHold();qPP()};
-const _sl2=setLang;setLang=function(l){_sl2(l);qPP()};
 
 /* ── process flows: steps list + nodes placed round the land parcel ── */
 const sel=$('flow'),stepsEl=$('steps'),nodesG=$('nodes'),line=$('flowline'),NS='http://www.w3.org/2000/svg';
