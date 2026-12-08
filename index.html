@@ -143,11 +143,23 @@ html[lang="te"] .lnk{letter-spacing:.02em;text-transform:none;font-size:.9375rem
 
 /* ───── hero ───── */
 .hero{position:relative;min-height:max(720px,100vh);color:var(--cream);overflow:hidden;isolation:isolate;display:flex}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 70%;z-index:-2;animation:settle 3s var(--ease) both}
-@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .slides{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.8s ease}
+.hero .bg.on{opacity:1;animation:drift 9s ease-out forwards}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.hs{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px}
+.hs-dots{display:flex}
+.hs-dots button{width:32px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs-dots button::after{content:"";width:22px;height:4px;border-radius:3px;background:rgba(255,255,255,.42);transition:background .4s,width .4s}
+.hs-dots button[aria-pressed="true"]::after{background:#fff;width:28px}
+.hs-pp{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hs-pp:hover{background:rgba(255,255,255,.22)}
+html.still .hero .bg{animation:none!important;transform:none}
+@media (prefers-reduced-motion:reduce){.hero .bg.on{animation:none;transform:none}}
+@media print{.hs{display:none}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(22,26,54,.86) 0%,rgba(22,26,54,.6) 45%,rgba(22,26,54,.36) 100%),
-  linear-gradient(180deg,rgba(22,26,54,.55) 0%,rgba(22,26,54,0) 30%,rgba(22,26,54,.5) 100%)}
+  linear-gradient(90deg,rgba(22,26,54,.88) 0%,rgba(22,26,54,.64) 45%,rgba(22,26,54,.42) 100%),
+  linear-gradient(180deg,rgba(22,26,54,.66) 0%,rgba(22,26,54,0) 30%,rgba(22,26,54,.5) 100%)}
 .hero-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,30vw,540px);gap:clamp(32px,4vw,72px);align-items:end;padding-top:calc(var(--hh) + 40px);padding-bottom:clamp(32px,4vw,52px)}
 .hero-main{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 .leaders{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -645,7 +657,13 @@ html.still .mf .w{color:var(--navy)}
 
 <!-- 1 · HERO -->
 <section class="hero" id="top" data-head="dark" aria-labelledby="hero-h">
-  <img class="bg" src="assets/img/hero-adloor-sunset.jpg" alt="" width="1920" height="1085" fetchpriority="high">
+  <div class="slides" id="slides" aria-hidden="true">
+    <img class="bg on" src="assets/img/hero-adloor-sunset.jpg" alt="" style="object-position:60% 70%" fetchpriority="high">
+    <img class="bg" data-src="assets/img/komireddipalle.jpg" alt="" style="object-position:50% 65%">
+    <img class="bg" data-src="assets/img/land-surveying.jpg" alt="" style="object-position:60% 45%">
+    <img class="bg" data-src="assets/img/sunrise-paddy.jpg" alt="" style="object-position:55% 60%">
+    <img class="bg" data-src="assets/img/mathadiguda.jpg" alt="" style="object-position:50% 70%">
+  </div>
   <div class="wrap hero-in">
     <div class="hero-main">
     <h1 id="hero-h"><span><span data-i18n="h1a">Your land,</span></span><span><span data-i18n="h1b">clearly</span></span><span class="it"><span data-i18n="h1c">on record.</span></span></h1>
@@ -663,6 +681,10 @@ html.still .mf .w{color:var(--navy)}
       <li class="leader"><span class="badge"><img src="assets/official/telangana-rising.png" alt="Telangana Rising logo" width="84" height="81"></span><div><b data-i18n="l_tr">Telangana Rising</b><span data-i18n="l_trs">Cure · Pure · Rare</span></div></li>
       <li class="leader"><img src="assets/official/minister-ponguleti-official.jpg" alt="" width="96" height="96"><div><b data-i18n="p_rm_n">Sri Ponguleti Srinivas Reddy</b><span data-i18n="l_rm">Hon’ble Minister for Revenue &amp; Housing,<br>Information &amp; Public Relations</span></div></li>
     </ul>
+  </div>
+  <div class="hs" role="group" aria-label="Background photos">
+    <div class="hs-dots" id="hs-dots"><button type="button" aria-label="Photo 1 of 5" aria-pressed="true"></button><button type="button" aria-label="Photo 2 of 5" aria-pressed="false"></button><button type="button" aria-label="Photo 3 of 5" aria-pressed="false"></button><button type="button" aria-label="Photo 4 of 5" aria-pressed="false"></button><button type="button" aria-label="Photo 5 of 5" aria-pressed="false"></button></div>
+    <button type="button" class="hs-pp" id="hs-pp" aria-pressed="false" aria-label="Pause background photos"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" id="hs-ppi"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
 </section>
 
@@ -1202,6 +1224,23 @@ const mqEl=$('mq'),mqB=$('mq-b');
 function mqLabel(){const p=mqEl.classList.contains('paused');mqB.setAttribute('aria-pressed',p);mqB.setAttribute('aria-label',lang==='te'?(p?'ప్రకటనలను కొనసాగించండి':'ప్రకటనలను ఆపండి'):(p?'Play announcements':'Pause announcements'));$('mq-i').innerHTML=p?'<path d="M8 5v14l11-7z" fill="currentColor"/>':'<path d="M9 6v12M15 6v12"/>'}
 mqB.onclick=()=>{mqEl.classList.toggle('paused');mqLabel()};
 const _sl=setLang;setLang=function(l){_sl(l);mqLabel()};
+/* ── hero background carousel: pausable, still when motion is reduced [GIGW-A25] ── */
+const hsImgs=[...$('slides').children],hsDots=[...$('hs-dots').children];
+let hsI=0,hsT=0,hsPaused=false;
+const hsLoad=i=>{const im=hsImgs[i];if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}};
+function hsShow(i){
+  hsI=(i+hsImgs.length)%hsImgs.length;hsLoad(hsI);
+  hsImgs.forEach((im,j)=>im.classList.toggle('on',j===hsI));
+  hsDots.forEach((d,j)=>d.setAttribute('aria-pressed',j===hsI));
+  hsLoad((hsI+1)%hsImgs.length);
+}
+function hsPlan(){clearTimeout(hsT);hsT=setTimeout(()=>{if(!hsPaused&&!reduce&&!document.hidden)hsShow(hsI+1);hsPlan()},6500)}
+function hsLabel(){$('hs-pp').setAttribute('aria-pressed',hsPaused);$('hs-pp').setAttribute('aria-label',lang==='te'?(hsPaused?'నేపథ్య చిత్రాలను కొనసాగించండి':'నేపథ్య చిత్రాలను ఆపండి'):(hsPaused?'Play background photos':'Pause background photos'));$('hs-ppi').innerHTML=hsPaused?'<path d="M8 5v14l11-7z" fill="currentColor"/>':'<path d="M9 6v12M15 6v12"/>'}
+hsDots.forEach((d,j)=>d.onclick=()=>{hsShow(j);hsPlan()});
+$('hs-pp').onclick=()=>{hsPaused=!hsPaused;hsLabel();hsPlan()};
+const _slHs=setLang;setLang=function(l){_slHs(l);hsLabel()};
+addEventListener('load',()=>{hsLoad(1);hsPlan()});
+
 /* ── init ── */
 renderMsg(false);splitAbout();headTheme();applyA11y();renderA11y();window.__a11yReady=true;
 </script>
