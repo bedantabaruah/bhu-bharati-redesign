@@ -315,46 +315,6 @@ html[lang="te"] .mf{line-height:1.55;letter-spacing:0;font-size:clamp(1.5rem,2.6
 .wcard p{margin:0;color:#C9CEDF;font-size:1.0625rem;line-height:1.75}
 .wcard .lnk{margin-top:22px}
 
-/* ───── application flows (process layout) ───── */
-.process{background:var(--ink);color:#fff;padding:clamp(96px,10vw,160px) 0}
-.proc-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,96px)}
-.process .disp{font-size:clamp(2.5rem,4.6vw,5rem)}
-.pick label{display:block;color:#A9B3D1;margin-bottom:12px}
-.pick .sel{position:relative}
-.pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:64px;padding:0 56px 0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:1.125rem;cursor:pointer}
-.pick select option{color:var(--ink)}
-.pick .sel::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.proc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,76px);align-items:start}
-.frame{position:relative;aspect-ratio:1/0.95;border:1px solid rgba(255,255,255,.16)}
-.frame>i{position:absolute;width:36px;height:36px;border-color:#fff;border-style:solid;border-width:0}
-.frame>i:nth-of-type(1){left:-1px;top:-1px;border-left-width:1.5px;border-top-width:1.5px}
-.frame>i:nth-of-type(2){right:-1px;top:-1px;border-right-width:1.5px;border-top-width:1.5px}
-.frame>i:nth-of-type(3){left:-1px;bottom:-1px;border-left-width:1.5px;border-bottom-width:1.5px}
-.frame>i:nth-of-type(4){right:-1px;bottom:-1px;border-right-width:1.5px;border-bottom-width:1.5px}
-.frame svg{position:absolute;inset:0;width:100%;height:100%}
-.ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:37%;text-align:center;pointer-events:none}
-.ctr b{display:block;font-family:var(--ux4g-font-family-display);font-weight:300;font-size:clamp(3rem,6.4vw,6rem);line-height:1;letter-spacing:-.03em;color:var(--sky)}
-.ctr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:12px;font-size:clamp(.8125rem,1vw,.9375rem);line-height:1.4;color:#fff}
-.ctr b,.ctr span{transition:opacity .5s var(--ease)}
-.frame-cap{position:absolute;left:28px;top:24px;right:28px;color:#A9B3D1}
-#flowline{stroke:var(--sky);stroke-width:1.5;fill:none;stroke-dasharray:6 8}
-.node .rg{fill:none;stroke:#8A8FA8;stroke-width:1.5;transition:all .8s var(--ease)}
-.node .dt{fill:#8A8FA8;transition:all .8s var(--ease)}
-.node.on .rg{stroke:var(--pale);r:34}
-.node.on .dt{fill:var(--sky);r:10}
-.node text{fill:#A9B3D1;font-family:var(--ux4g-font-family);font-size:13px;letter-spacing:.14em;font-weight:600}
-.node.on text{fill:#fff}
-.steps{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
-.steps li{display:grid;grid-template-columns:64px 64px 1fr;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,.16);padding:clamp(18px,2vw,30px) 0;color:#8A8FA8;opacity:0;transform:translateY(18px)}
-.steps.show li{opacity:1;transform:none;transition:color .6s var(--ease),opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
-.steps .n{font-size:.8125rem;letter-spacing:.18em;font-weight:600}
-.steps .ic{color:#8A8FA8;transition:color .6s var(--ease)}
-.steps .t{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.25rem,1.9vw,1.875rem);line-height:1.25;letter-spacing:-.01em}
-.steps li.on,.steps li:hover{color:var(--cream)}
-.steps li.on .ic,.steps li:hover .ic{color:var(--pale)}
-.proc-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
-.proc-foot p{margin:0;color:#A9B3D1;font-size:.9375rem;max-width:44ch}
-
 /* ───── in the news ───── */
 .news{padding:clamp(96px,10vw,160px) 0}
 .news-head{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
@@ -500,8 +460,6 @@ html.still .rv-fade{opacity:1!important}
   .mission .wrap{grid-template-columns:1fr}
   .vline,.side-l{display:none}
   .photo{aspect-ratio:16/10;position:static}
-  .proc-grid,.proc-head{grid-template-columns:1fr}
-  .frame{max-width:620px}
   .news-grid{grid-template-columns:1fr 1fr}
   .f-grid{grid-template-columns:1fr 1fr}
 }
@@ -525,8 +483,6 @@ html.still .rv-fade{opacity:1!important}
   .stats{grid-template-columns:1fr}
   .stats li{border-left:0;border-top:1px solid var(--line);padding:28px 0}
   .stats li:first-child{border-top:0;padding-left:0}
-  .steps li{grid-template-columns:40px 48px 1fr;gap:12px}
-  .steps .ic{width:48px;height:48px}
   .credits ul{columns:1}
 }
 @media (max-width:560px){
@@ -552,7 +508,6 @@ html.still .mf .w{color:var(--navy)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv,.js .rv-h,.js .rv-img{opacity:1;transform:none;clip-path:none}
   .js .rv-img img,.js .rule i,.js .hero h1>span>span{transform:none}
-  .steps li,.js .leader{opacity:1;transform:none}
   .js .mf .w{color:var(--navy)}
 }
 @media print{.hdr,.menu,.totop,footer .f-word,.cat-ctrl{display:none}.hero{min-height:0;color:#000}.hero::after,.hero .bg{display:none}.hero h1{color:#000}}
@@ -566,7 +521,6 @@ html.still .mf .w{color:var(--navy)}
   .why-head .lead{margin-left:0;text-align:left}
   .why-cards{grid-column:1;grid-row:auto;margin-top:48px;max-width:none}
   .why-cards .wcard:nth-child(n){margin-left:0;width:100%;max-width:820px}
-  .frame{margin:0 auto;width:100%}
   .f-lock b{flex-basis:100%}
 }
 @media (max-width:900px){
@@ -596,14 +550,6 @@ html.still .mf .w{color:var(--navy)}
   .f-pol{gap:2px 20px}
   .f-pol a{padding:10px 0}
   .totop{width:48px;height:48px}
-  /* circle diagram: room for the label, and numbers that stay readable when scaled down */
-  .frame{aspect-ratio:1/1.08}
-  .frame svg{top:26px;height:calc(100% - 26px)}
-  .frame-cap{top:10px;left:14px;right:14px}
-  .ctr{top:calc(50% + 13px);width:40%}
-  .ctr b{font-size:2.5rem}
-  .ctr span{font-size:.75rem;margin-top:6px}
-  .node text{font-size:25px;letter-spacing:.02em}
 }
 @media (max-width:340px){
   .hdr>.wrap{padding:0 10px}
@@ -856,42 +802,7 @@ html.still .mf .w{color:var(--navy)}
   </div>
 </section>
 
-<!-- 7 · APPLICATION FLOWS (process layout) -->
-<section class="process" id="flows" data-head="dark" aria-labelledby="pr-h">
-  <div class="wrap">
-    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="pr_l">Process flows · 16 applications</span><i></i><span class="x sm" aria-hidden="true"></span></div>
-    <div class="proc-head">
-      <h2 class="disp rv-h" id="pr-h" data-i18n="pr_h">How your application <em>moves</em></h2>
-      <div class="pick rv">
-        <label class="trk" for="flow" data-i18n="pick">Choose an application</label>
-        <div class="sel"><select id="flow"></select></div>
-      </div>
-    </div>
-    <div class="proc-grid">
-      <div class="frame rv" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-        <span class="frame-cap trk" id="frame-cap"></span>
-        <svg viewBox="0 0 600 570" fill="none">
-          <circle cx="300" cy="285" r="190" stroke="#8A8FA8" stroke-width="1.6" fill="rgba(255,255,255,.03)"/>
-          <circle cx="300" cy="285" r="138" stroke="#6E7390" stroke-width="1.4" stroke-dasharray="8 8"/>
-          <polyline id="flowline"/>
-          <g id="nodes"></g>
-        </svg>
-        <div class="ctr"><b id="ctr-n">01</b><span id="ctr-t"></span></div>
-      </div>
-      <div id="steps-wrap" class="rv">
-        <h3 class="sr" id="flow-title" aria-live="polite"></h3>
-        <ol class="steps" id="steps" aria-labelledby="flow-title"></ol>
-        <div class="proc-foot">
-          <p data-i18n="pr_note">Start any application after signing in with Aadhaar and OTP.</p>
-          <a class="lnk" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · IN THE NEWS (news layout) -->
+<!-- 7 · IN THE NEWS (news layout) -->
 <section class="news" id="news" data-head="light" aria-labelledby="news-h">
   <div class="wrap">
     <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="n_l">Testimonials &amp; gallery</span><i></i><span class="x sm" aria-hidden="true"></span></div>
@@ -976,45 +887,6 @@ const MSG={
         te:"ప్రజా ప్రభుత్వం ఇచ్చిన మాట ప్రకారం ఎన్నో సమస్యలకు కారణమైన ధరణి స్థానంలో నాణ్యమైన సేవలు అందించడానికి కొత్త ఆర్ఓఆర్ చట్టం చేసింది. ఈ విధానానికి అనుగుణంగా ‘భూ భారతి’ పోర్టల్ ద్వారా రైతులు పారదర్శకంగా, వేగవంతంగా తమ భూ వివరాలను తెలుసుకోవడంతో పాటు రిజిస్ట్రేషన్లు, మ్యుటేషన్లు, వారసత్వ నమోదు లాంటి సౌకర్యాలను రెవెన్యూ శాఖ ద్వారా పొందడానికి అన్ని చర్యలు చేపడుతున్నాం."}}
 };
 
-/* ── the portal's 16 process flows ── */
-const STEP={
- de:["Data entry by the citizen","పౌరుడు డేటా నమోదు చేయాలి","i-entry"],
- dem:["Data entry at Meeseva","మీసేవలో డేటా నమోదు","i-entry"],
- pay:["Payment","చెల్లింపు","i-coins"],
- paym:["Citizen payment (mutation)","పౌరుల చెల్లింపు (మ్యుటేషన్)","i-coins"],
- payn:["Citizen payment (NALA fee)","పౌరుల చెల్లింపు (నాలా రుసుము)","i-coins"],
- chal:["Download the e-Challan and transaction summary","ఈ-చలాన్, లావాదేవీ సారాంశాన్ని డౌన్‌లోడ్ చేసుకోవాలి","i-down"],
- slot:["Slot booking","స్లాట్ బుకింగ్","i-cal"],
- fwd:["Application forwarded to the department login for further processing","తదుపరి ప్రక్రియ కోసం దరఖాస్తు శాఖ లాగిన్‌కు పంపబడుతుంది","i-go"],
- ekycm:["eKYC at Meeseva","మీసేవలో ఈ-కేవైసీ","i-id"],
- ekycmb:["eKYC at Meeseva or on Bhu Bharati","మీసేవ లేదా భూ భారతిలో ఈ-కేవైసీ","i-id"],
- ekyc:["eKYC","ఈ-కేవైసీ","i-id"],
- ekyca:["eKYC of the authorised person at Meeseva","అధీకృత వ్యక్తి మీసేవలో ఈ-కేవైసీ","i-id"],
- appr:["Approval by the department","శాఖ ఆమోదం","i-check"],
- vappr:["Verification and approval by the department","శాఖ ధృవీకరణ, ఆమోదం","i-check"],
- valid:["Validation of the challan","చలాన్ ధృవీకరణ","i-check"],
- print:["Request goes to the printing agency","అభ్యర్థన ప్రింటింగ్ ఏజెన్సీకి వెళ్తుంది","i-print"],
- gpa:["Registration of deeds through the GPA","జీపీఏ ద్వారా దస్తావేజుల రిజిస్ట్రేషన్","i-doc"]
-};
-const FLOWS=[
- ["Registration","రిజిస్ట్రేషన్",["de","pay","chal","slot","fwd"]],
- ["Mutation","మ్యుటేషన్",["de","pay","chal","ekycm","fwd"]],
- ["Succession, including assigned lands (with or without PPB)","వారసత్వం, అసైన్డ్ భూములతో సహా (పాస్‌బుక్‌తో లేదా లేకుండా)",["de","pay","chal","slot","fwd"]],
- ["PPB: court case","పట్టాదారు పాస్‌బుక్: కోర్టు కేసు",["de","pay","chal","appr","slot","fwd"]],
- ["Passbook data correction","పాస్‌బుక్ డేటా సవరణ",["de","pay","chal","ekycmb","fwd"]],
- ["Grievance on inclusion in the prohibited properties list","నిషేధిత ఆస్తుల జాబితాలో చేర్పుపై ఫిర్యాదు",["de","ekycm","fwd"]],
- ["Issue of PPB / NALA conversion: house sites","పాస్‌బుక్ జారీ / నాలా మార్పు: ఇంటి స్థలాలు",["de","pay","ekycm","fwd"]],
- ["NRI portal","ఎన్ఆర్ఐ పోర్టల్",["de","pay","fwd"]],
- ["Passbook related","పాస్‌బుక్ సంబంధిత",["de","pay","chal","print"]],
- ["PPB for an institution","సంస్థ కోసం పాస్‌బుక్",["dem","ekyca","fwd"]],
- ["Duplicate PPB","డూప్లికేట్ పాస్‌బుక్",["de","pay","chal","print"]],
- ["Grievances on specific land matters","నిర్దిష్ట భూ విషయాలపై ఫిర్యాదులు",["de","pay","ekyc"]],
- ["GPA / SPA / executed GPA","జీపీఏ / ఎస్‌పీఏ / అమలైన జీపీఏ",["de","appr","ekycm","gpa"]],
- ["NALA (conversion to non-agricultural land)","నాలా (వ్యవసాయేతర భూమిగా మార్పు)",["de","pay","chal","slot","fwd"]],
- ["NALA without passbook","పాస్‌బుక్ లేకుండా నాలా",["de","paym","vappr","payn","chal","slot","fwd"]],
- ["Pending NALA","పెండింగ్ నాలా",["de","valid","vappr","slot","fwd"]]
-];
-
 const T={te:{
 tb_gov:"తెలంగాణ ప్రభుత్వం",tb_ror:"భూ భారతి · భూ హక్కుల రికార్డు",tb_rev:"రెవెన్యూ శాఖ",tb_help:"హెల్ప్‌లైన్",tb_city:"హైదరాబాద్",brand_s:"భూ హక్కుల రికార్డు",menu:"మెనూ",close:"మూసివేయి",hours:"ఉదయం 10 – సాయంత్రం 5",
 cit_login:"పౌర లాగిన్",dep_login:"శాఖ లాగిన్",m1:"హోమ్",m2:"మా గురించి",m3:"వినియోగదారుల మాన్యువల్స్",m4:"తరచుగా అడిగే ప్రశ్నలు",m5:"పౌర లాగిన్",m6:"శాఖ లాగిన్",m_quick:"లాగిన్",m_quickp:"కొత్త దరఖాస్తులన్నింటికీ ఆధార్ ఆధారిత లాగిన్ (ఓటీపీ ధృవీకరణ) వాడండి. రెవెన్యూ అధికారులు, బ్యాంకులు శాఖ లాగిన్ వాడతారు.",
@@ -1029,7 +901,7 @@ w1:"భూధార్",w1s:"ప్రతి భూకమతానికి ప�
 w2:"భూమిత్ర",w2s:"రైతుల కోసం కృత్రిమ మేధ సహాయకుడు",w2p:"రైతులు తమకు కావలసిన సమాచారాన్ని సులభమైన రీతిలో పొందడానికి ఈ కృత్రిమమేధ బాట్ సాయం చేస్తుంది. మీరిచ్చిన వివరాలతో సరియైన సమాచారం ఇవ్వడానికి ఈ బాట్ తోడ్పడుతుంది.",w2b:"పోర్టల్‌లో భూమిత్రను తెరవండి",
 w3:"భూపరిపాలన శాఖ",w3s:"గ్రామానికి తిరిగి రెవెన్యూ సేవలు",w3p:"భూపరిపాలన వికేంద్రీకరణలో భాగంగా గ్రామస్థాయిలో రెవెన్యూ వ్యవస్థను తిరిగి తీసుకురావడం జరిగింది. రైతుల, గ్రామీణ ప్రజల భూరికార్డుల నిర్వహణ మరింత కట్టుదిట్టంగా, వేగవంతంగా జరుగుతుంది. గ్రామపాలనాధికారులు నిజమైన ప్రజా సేవకులుగా రైతులకు చేయూతనందిస్తారు.",
 w4:"ప్రభుత్వ భూముల రక్షణ",w4s:"అందరి బాధ్యత",w4p:"ప్రభుత్వ భూములు మన తరానికే కాకుండా, భావి తరాలకు కూడా ఉపయోగపడే విలువైన ఆస్తులు. ఈ భూములను కాపాడడం ప్రభుత్వ బాధ్యతే కాకుండా, ప్రజల బాధ్యత కూడా. బాధ్యతగల పౌరులుగా మీరు గుర్తించిన ప్రభుత్వ భూముల ఆక్రమణను మా దృష్టికి తీసుకురండి. వాటిని సమిష్టిగా కాపాడుకుందాం. మీ వివరాలను గోప్యంగా ఉంచుతాం.",
-pr_l:"ప్రక్రియ · 16 దరఖాస్తులు",pr_h:"మీ దరఖాస్తు <em>ఎలా సాగుతుంది</em>",pick:"దరఖాస్తు ఎంచుకోండి",pr_note:"ఆధార్, ఓటీపీతో లాగిన్ అయిన తర్వాత ఏ దరఖాస్తునైనా ప్రారంభించండి.",
+
 n_l:"టెస్టిమోనియల్స్ & గ్యాలరీ",n_h:"వార్తల్లో <em>భూ భారతి</em>",n_p:"భూ భారతి ప్రారంభంపై పత్రికా కథనాలు. పూర్తిగా చదవడానికి క్లిప్పింగ్ తెరవండి.",n1s:"పత్రికా క్లిప్పింగ్ · హైదరాబాద్",n1:"భూ భారతి వెబ్‌సైట్‌పై ముఖ్యమంత్రి సమీక్ష",n1p:"వందేళ్ల పాటు వినియోగించుకునేలా, సామాన్య రైతులకూ అర్థమయ్యేలా, పకడ్బందీ ఫైర్‌వాల్‌తో వెబ్‌సైట్ ఉండాలని ముఖ్యమంత్రి ఆదేశించారు.",n2s:"ఆంధ్రజ్యోతి · మహబూబ్‌నగర్",n2:"త్వరలో 6 వేల మంది సర్వేయర్లతో భూముల మ్యాపింగ్",n2p:"దేశానికి రోల్ మోడల్‌గా భూభారతి; ఆగస్టు 15 నాటికి భూ సమస్యల పరిష్కారానికి చర్యలు: పొంగులేటి.",n3s:"ఈనాడు · నారాయణపేట",n3:"అన్నదాతల చెంతకే అధికారులు",n3p:"భూభారతి పైలట్ ప్రాజెక్టు ప్రారంభం: కోర్టుల్లో లేని అన్నిరకాల భూ సమస్యలకు పరిష్కారం; రైతులందరికీ ఈ సేవలు పూర్తిగా ఉచితం.",read:"క్లిప్పింగ్ తెరవండి",n_all:"పూర్తి <em>గ్యాలరీ</em>",n_allp:"పోర్టల్‌లోని టెస్టిమోనియల్స్, గ్యాలరీ విభాగంలో అన్ని క్లిప్పింగులు చూడండి.",n_go:"పోర్టల్ తెరవండి",
 ft_login:"లాగిన్",f_lock:"రెవెన్యూ శాఖ<br>తెలంగాణ ప్రభుత్వం",ft_off:"ఇది భూ భారతి పోర్టల్ అనధికారిక రీడిజైన్ నమూనా. దీనిని తెలంగాణ ప్రభుత్వం నిర్వహించదు.",ft_dis:"ఈ వెబ్‌సైట్ కంటెంట్‌ను అనధికారికంగా వాడటం లేదా పునరుత్పత్తి చేయడం చట్టవిరుద్ధం, శిక్షార్హం.",ft_copy:"అన్ని హక్కులు భూ పరిపాలన ముఖ్య కమిషనర్‌వి,",ft_nic:"నిర్వహణ",ft_by:"రూపకల్పన",upd:"చివరి నవీకరణ: 06/12/2026",cred:"చిత్ర క్రెడిట్‌లు",
 brand_sub:"భూ హక్కుల రికార్డు పోర్టల్",p_cm_n:"శ్రీ ఎ. రేవంత్ రెడ్డి",p_cm_r:"గౌరవ ముఖ్యమంత్రి, తెలంగాణ",p_rm_n:"శ్రీ పొంగులేటి శ్రీనివాస రెడ్డి",p_rm_r:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం, సమాచార & పౌర సంబంధాల శాఖ మంత్రి",
@@ -1047,7 +919,7 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.innerHTML=(l==='te'&&T.te[k])||en[k]});
   $('lang-en').setAttribute('aria-pressed',l==='en');$('lang-te').setAttribute('aria-pressed',l==='te');
-  renderMsg(false);splitAbout();fillFlows();renderFlow();
+  renderMsg(false);splitAbout();
   if(window.__a11yReady)renderA11y();
 }
 $('lang-en').onclick=()=>setLang('en');$('lang-te').onclick=()=>setLang('te');
@@ -1114,56 +986,10 @@ function renderMsg(){
   $('q-orig').textContent=m.key.te.replace(/[“”]/g,'')+' '+m.body.te;
 }
 
-/* ── process flows: steps list + nodes placed round the land parcel ── */
-const sel=$('flow'),stepsEl=$('steps'),nodesG=$('nodes'),line=$('flowline'),NS='http://www.w3.org/2000/svg';
-const CX=300,CY=285,CR=190;
-function angleAt(t){return -Math.PI/2+t*2*Math.PI} // t in [0,1): clockwise from the top
-function pointAt(t){const a=angleAt(t);return [CX+CR*Math.cos(a),CY+CR*Math.sin(a)]}
-function fillFlows(){
-  const v=sel.value||'0';sel.innerHTML='';
-  FLOWS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(lang==='te'?f[1]:f[0])+' · '+f[2].length+(lang==='te'?' దశలు':' steps');sel.append(o)});
-  sel.value=v;
-}
-let timers=[];
-function setOn(i){
-  [...stepsEl.children].forEach((li,j)=>li.classList.toggle('on',j===i));
-  [...nodesG.children].forEach((n,j)=>n.classList.toggle('on',j===i));
-  const t=stepsEl.children[i];
-  if(t){$('ctr-n').textContent='0'+(i+1);$('ctr-t').textContent=t.querySelector('.t').textContent}
-}
-function renderFlow(){
-  timers.forEach(clearTimeout);timers=[];
-  const f=FLOWS[+sel.value],ids=f[2],n=ids.length,name=lang==='te'?f[1]:f[0];
-  $('flow-title').textContent=name;$('frame-cap').textContent=name;
-  stepsEl.classList.remove('show');stepsEl.innerHTML='';nodesG.innerHTML='';
-  const pts=ids.map((_,i)=>pointAt(i/n));
-  line.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
-  ids.forEach((id,i)=>{
-    const [tEn,tTe,ic]=STEP[id];
-    const li=document.createElement('li');li.style.setProperty('--d',(i*.1)+'s');
-    li.innerHTML=`<span class="n">0${i+1}</span><svg class="ic" width="64" height="64" aria-hidden="true"><use href="#${ic}"/></svg><span class="t"></span>`;
-    li.querySelector('.t').textContent=lang==='te'?tTe:tEn;
-    li.onmouseenter=()=>setOn(i);
-    stepsEl.append(li);
-    const g=document.createElementNS(NS,'g');g.setAttribute('class','node');g.setAttribute('transform',`translate(${pts[i][0]} ${pts[i][1]})`);
-    const ang=angleAt(i/n),lx=Math.cos(ang)*48,ly=Math.sin(ang)*48;
-    g.innerHTML=`<circle class="rg" r="24"/><circle class="dt" r="7"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">0${i+1}</text>`;
-    nodesG.append(g);
-  });
-  requestAnimationFrame(()=>requestAnimationFrame(()=>stepsEl.classList.add('show')));
-  setOn(0);
-}
-function playFlow(){ // one gentle pass through the steps when the section first appears
-  if(reduce)return;const n=stepsEl.children.length;
-  for(let i=0;i<n;i++)timers.push(setTimeout(()=>setOn(i),900+i*700));
-  timers.push(setTimeout(()=>setOn(0),900+n*700+600));
-}
-sel.onchange=renderFlow;
-
 /* ── slow reveal: elements entering together are staggered ── */
 const io=new IntersectionObserver(es=>{
   es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left)
-    .forEach((e,i)=>{e.target.style.setProperty('--d',Math.min(i*.14,.7)+'s');e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='steps-wrap')playFlow()});
+    .forEach((e,i)=>{e.target.style.setProperty('--d',Math.min(i*.14,.7)+'s');e.target.classList.add('in');io.unobserve(e.target)});
 },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv,.rv-h,.rv-img,.rule,.rv-fade').forEach(el=>io.observe(el));
 
@@ -1271,7 +1097,7 @@ function applyA11y(){
   r.classList.toggle('a-links',!!ast.links);r.classList.toggle('a-dys',!!ast.dys);
   r.classList.toggle('a-noimg',!!ast.noimg);r.classList.toggle('a-cur',!!ast.cur);
   r.classList.toggle('still',!!ast.still);
-  reduce=!!ast.still||mq;if(reduce){timers.forEach(clearTimeout);timers=[]}
+  reduce=!!ast.still||mq
   setMag(!!ast.mag);setSR(!!ast.sr);setGuide(!!ast.guide);setFocusMode(!!ast.focus);setVoice(!!ast.voice);
   $('a11y-open').classList.toggle('on',Object.values(ast).some(v=>v));
 }
@@ -1377,7 +1203,7 @@ function mqLabel(){const p=mqEl.classList.contains('paused');mqB.setAttribute('a
 mqB.onclick=()=>{mqEl.classList.toggle('paused');mqLabel()};
 const _sl=setLang;setLang=function(l){_sl(l);mqLabel()};
 /* ── init ── */
-renderMsg(false);splitAbout();fillFlows();renderFlow();headTheme();applyA11y();renderA11y();window.__a11yReady=true;
+renderMsg(false);splitAbout();headTheme();applyA11y();renderA11y();window.__a11yReady=true;
 </script>
 </body>
 </html>
