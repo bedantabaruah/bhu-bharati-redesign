@@ -446,6 +446,32 @@ html.a-cur a,html.a-cur button,html.a-cur summary,html.a-cur select,html.a-cur l
 @media print{.a11y,.a11y-scrim,#mag,#rg,#fm{display:none!important}}
 @media (max-width:420px){.asec-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ───── footer layout: about, site, helpline, share, policies ───── */
+.ft-grid{display:grid;grid-template-columns:minmax(0,1.75fr) repeat(4,minmax(0,1fr)) 56px;gap:clamp(20px,2.4vw,44px);padding:56px 0 40px;align-items:start}
+.ft-nic{display:inline-block;padding:0!important}
+.ft-nic img{height:52px;width:auto}
+.ft-about p{margin:14px 0 0;max-width:46ch;color:#D6E0F5;line-height:1.7}
+.ft-about .ft-note{font-size:.875rem;margin-top:18px}
+.ft-grid h2{margin:6px 0 14px}
+.ft-grid li a,.ft-grid li button{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:#fff;font-size:1rem;cursor:pointer;text-align:left;text-decoration:none}
+.ft-grid li a:hover,.ft-grid li button:hover{text-decoration:underline;text-underline-offset:5px}
+.ft-muted{color:#D6E0F5;font-size:.9375rem}
+.ft-top{width:56px;height:56px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease),color .4s var(--ease)}
+.ft-top:hover{background:#fff;color:var(--footer)}
+.ft-bot{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);padding:26px 0 30px}
+.ft-maker{height:30px;width:auto}
+.ft-meta{display:flex;align-items:flex-start;gap:28px;flex-wrap:wrap;color:#D6E0F5;font-size:.875rem;line-height:44px}
+.ft-meta .credits{padding:0}
+.ft-meta .credits ul{columns:1;max-width:640px;line-height:1.5}
+.totop.at-footer{opacity:0;visibility:hidden}
+@media (max-width:1100px){
+  .ft-grid{grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+  .ft-about{grid-column:1/-1;padding-right:72px}
+  .ft-top{position:absolute;right:0;top:56px}
+}
+@media (max-width:720px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.ft-grid{grid-template-columns:1fr}}
+
 /* ───── slow scroll reveal ───── */
 .js .rv-fade{opacity:0;transition:opacity 1.4s var(--ease)}
 .js .rv-fade.in{opacity:1}
@@ -840,30 +866,47 @@ html.still .mf .w{color:var(--navy)}
 <!-- FOOTER (blue) -->
 <footer class="site" data-head="dark">
   <div class="wrap">
-    <p class="f-word rv-h" aria-hidden="true">Bhu <em>Bharati</em></p>
-    <div class="f-grid">
-      <div class="rv">
-        <div class="f-lock"><img src="assets/official/telangana-emblem.png" alt="Government of Telangana emblem" width="56" height="56"><img src="assets/official/bhu-bharati-logo.png" alt="Bhu Bharati logo" width="56" height="56"><img class="rising" src="assets/official/telangana-rising.png" alt="Telangana Rising logo" width="58" height="56"><b data-i18n="f_lock">Revenue Department<br>Government of Telangana</b></div>
-        <p data-i18n="ft_off">This is an unofficial redesign concept of the Bhu Bharati portal. It is not run by the Government of Telangana.</p>
-        <p data-i18n="ft_dis">Unauthorised use or reproduction of content from this website is illegal and liable for prosecution.</p>
+    <div class="ft-grid">
+      <div class="ft-about rv">
+        <a href="https://www.nic.in/" class="ft-nic"><img src="assets/official/nic-logo.png" alt="National Informatics Centre" width="176" height="42"></a>
+        <p data-i18n="ft_by_nic">Maintained by the National Informatics Centre.</p>
+        <p data-i18n="ft_content">Content on the portal is published and managed by the Chief Commissioner of Land Administration, Government of Telangana.</p>
+        <p class="ft-note" data-i18n="ft_off">This is an unofficial redesign concept of the Bhu Bharati portal. It is not run by the Government of Telangana.</p>
       </div>
-      <div class="rv">
-        <h2 class="trk" data-i18n="tb_help">Helpline</h2>
-        <a class="f-call" href="tel:+914029313999">+91 40-29313999</a>
-        <p data-i18n="hours">10 AM – 5 PM</p>
-      </div>
-      <nav class="rv" aria-labelledby="ft1"><h2 class="trk" id="ft1" data-i18n="menu">Menu</h2><ul><li><a href="#top" data-i18n="m1">Home</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_about" data-i18n="m2">About Us</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_userManuals" data-i18n="m3">User Manuals</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_faq" data-i18n="m4">FAQ</a></li></ul></nav>
-      <nav class="rv" aria-labelledby="ft2"><h2 class="trk" id="ft2" data-i18n="ft_login">Login</h2><ul><li><a href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" data-i18n="m5">Citizen Login</a></li><li><a href="https://bhubharati.telangana.gov.in/DepartmentLoginPage" data-i18n="m6">Department Login</a></li></ul></nav>
+      <nav class="rv" aria-labelledby="ft-h1"><h2 class="trk" id="ft-h1" data-i18n="ft_site">Site</h2><ul>
+        <li><a href="#top" data-i18n="m1">Home</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_about" data-i18n="m2">About Us</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_userManuals" data-i18n="m3">User Manuals</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_faq" data-i18n="m4">FAQ</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" data-i18n="m5">Citizen Login</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/DepartmentLoginPage" data-i18n="m6">Department Login</a></li>
+        <li><a href="#" data-i18n="ft_map">Sitemap</a></li>
+      </ul></nav>
+      <div class="rv"><h2 class="trk" data-i18n="tb_help">Helpline</h2><ul>
+        <li><a href="tel:+914029313999">+91 40-29313999</a></li>
+        <li class="ft-muted" data-i18n="hours">10 AM – 5 PM</li>
+      </ul></div>
+      <div class="rv"><h2 class="trk" data-i18n="ft_share">Share this page</h2><ul>
+        <li><a data-share="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a data-share="x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">X<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a data-share="fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook<span class="sr"> (opens in a new tab)</span></a></li>
+        <li><button type="button" id="ft-copy" data-i18n="ft_copylink">Copy link</button></li>
+        <li class="ft-muted" id="ft-copied" role="status"></li>
+      </ul></div>
+      <nav class="rv" aria-labelledby="ft-h4"><h2 class="trk" id="ft-h4" data-i18n="ft_pol">Policies</h2><ul>
+        <li><a href="#">Accessibility statement</a></li>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms of use</a></li>
+        <li><a href="#">Hyperlinking policy</a></li>
+        <li><a href="#">Copyright policy</a></li>
+      </ul></nav>
+      <button type="button" class="ft-top" id="ft-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </div>
-    <!-- GIGW/DBIM mandatory links: not on the live site yet; pages to be supplied by the department -->
-    <nav class="f-pol" aria-label="Website policies"><a href="#">Terms of use</a><a href="#">Privacy policy</a><a href="#">Hyperlinking policy</a><a href="#">Copyright policy</a><a href="#">Accessibility statement</a><a href="#">Sitemap</a></nav>
-    <div class="f-bot">
-      <span>Copyright © <span data-i18n="ft_copy">All rights reserved with the Chief Commissioner of Land Administration,</span> <a href="https://ccla.telangana.gov.in/" style="padding:0;text-decoration:underline">Govt. of Telangana</a></span>
-      <span class="nic"><span data-i18n="ft_nic">Maintained by</span> <a href="https://www.nic.in/" style="padding:0"><img src="assets/official/nic-logo.png" alt="National Informatics Centre" width="176" height="42"></a></span>
-      <span class="maker"><span data-i18n="ft_by">Designed by</span> <img src="assets/official/happening-logo.png" alt="Happening" width="120" height="24"></span>
-      <span data-i18n="upd">Last updated: 06/12/2026</span>
-    </div>
-    <details class="credits">
+    <div class="ft-bot">
+      <img class="ft-maker" src="assets/official/happening-logo.png" alt="Designed by Happening" width="150" height="30">
+      <div class="ft-meta">
+        <span data-i18n="upd">Last updated: 06/12/2026</span>
+        <details class="credits">
       <summary data-i18n="cred">Image credits</summary>
       <ul>
         <li>Government of Telangana emblem, Telangana Rising logo and portraits: <a href="https://www.telangana.gov.in/">telangana.gov.in</a></li>
@@ -878,6 +921,8 @@ html.still .mf .w{color:var(--navy)}
         <li><a href="https://commons.wikimedia.org/wiki/File:Skyline_of_Hyderabad_2.jpg">Evening sky, Hyderabad</a>, Wasiul Bahar, CC BY-SA 4.0</li>
       </ul>
     </details>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -920,7 +965,7 @@ w3:"భూపరిపాలన శాఖ",w3s:"గ్రామానికి �
 w4:"ప్రభుత్వ భూముల రక్షణ",w4s:"అందరి బాధ్యత",w4p:"ప్రభుత్వ భూములు మన తరానికే కాకుండా, భావి తరాలకు కూడా ఉపయోగపడే విలువైన ఆస్తులు. ఈ భూములను కాపాడడం ప్రభుత్వ బాధ్యతే కాకుండా, ప్రజల బాధ్యత కూడా. బాధ్యతగల పౌరులుగా మీరు గుర్తించిన ప్రభుత్వ భూముల ఆక్రమణను మా దృష్టికి తీసుకురండి. వాటిని సమిష్టిగా కాపాడుకుందాం. మీ వివరాలను గోప్యంగా ఉంచుతాం.",
 
 n_l:"టెస్టిమోనియల్స్ & గ్యాలరీ",n_h:"వార్తల్లో <em>భూ భారతి</em>",n_p:"భూ భారతి ప్రారంభంపై పత్రికా కథనాలు. పూర్తిగా చదవడానికి క్లిప్పింగ్ తెరవండి.",n1s:"పత్రికా క్లిప్పింగ్ · హైదరాబాద్",n1:"భూ భారతి వెబ్‌సైట్‌పై ముఖ్యమంత్రి సమీక్ష",n1p:"వందేళ్ల పాటు వినియోగించుకునేలా, సామాన్య రైతులకూ అర్థమయ్యేలా, పకడ్బందీ ఫైర్‌వాల్‌తో వెబ్‌సైట్ ఉండాలని ముఖ్యమంత్రి ఆదేశించారు.",n2s:"ఆంధ్రజ్యోతి · మహబూబ్‌నగర్",n2:"త్వరలో 6 వేల మంది సర్వేయర్లతో భూముల మ్యాపింగ్",n2p:"దేశానికి రోల్ మోడల్‌గా భూభారతి; ఆగస్టు 15 నాటికి భూ సమస్యల పరిష్కారానికి చర్యలు: పొంగులేటి.",n3s:"ఈనాడు · నారాయణపేట",n3:"అన్నదాతల చెంతకే అధికారులు",n3p:"భూభారతి పైలట్ ప్రాజెక్టు ప్రారంభం: కోర్టుల్లో లేని అన్నిరకాల భూ సమస్యలకు పరిష్కారం; రైతులందరికీ ఈ సేవలు పూర్తిగా ఉచితం.",read:"క్లిప్పింగ్ తెరవండి",n_all:"పూర్తి <em>గ్యాలరీ</em>",n_allp:"పోర్టల్‌లోని టెస్టిమోనియల్స్, గ్యాలరీ విభాగంలో అన్ని క్లిప్పింగులు చూడండి.",n_go:"పోర్టల్ తెరవండి",
-ft_login:"లాగిన్",f_lock:"రెవెన్యూ శాఖ<br>తెలంగాణ ప్రభుత్వం",ft_off:"ఇది భూ భారతి పోర్టల్ అనధికారిక రీడిజైన్ నమూనా. దీనిని తెలంగాణ ప్రభుత్వం నిర్వహించదు.",ft_dis:"ఈ వెబ్‌సైట్ కంటెంట్‌ను అనధికారికంగా వాడటం లేదా పునరుత్పత్తి చేయడం చట్టవిరుద్ధం, శిక్షార్హం.",ft_copy:"అన్ని హక్కులు భూ పరిపాలన ముఖ్య కమిషనర్‌వి,",ft_nic:"నిర్వహణ",ft_by:"రూపకల్పన",upd:"చివరి నవీకరణ: 06/12/2026",cred:"చిత్ర క్రెడిట్‌లు",
+ft_login:"లాగిన్",ft_by_nic:"నేషనల్ ఇన్ఫర్మాటిక్స్ సెంటర్ నిర్వహణ.",ft_content:"పోర్టల్‌లోని సమాచారాన్ని తెలంగాణ ప్రభుత్వ భూ పరిపాలన ముఖ్య కమిషనర్ ప్రచురించి నిర్వహిస్తారు.",ft_site:"సైట్",ft_map:"సైట్‌మ్యాప్",ft_share:"ఈ పేజీని పంచుకోండి",ft_copylink:"లింక్ కాపీ చేయండి",ft_pol:"విధానాలు",f_lock:"రెవెన్యూ శాఖ<br>తెలంగాణ ప్రభుత్వం",ft_off:"ఇది భూ భారతి పోర్టల్ అనధికారిక రీడిజైన్ నమూనా. దీనిని తెలంగాణ ప్రభుత్వం నిర్వహించదు.",ft_dis:"ఈ వెబ్‌సైట్ కంటెంట్‌ను అనధికారికంగా వాడటం లేదా పునరుత్పత్తి చేయడం చట్టవిరుద్ధం, శిక్షార్హం.",ft_copy:"అన్ని హక్కులు భూ పరిపాలన ముఖ్య కమిషనర్‌వి,",ft_nic:"నిర్వహణ",ft_by:"రూపకల్పన",upd:"చివరి నవీకరణ: 06/12/2026",cred:"చిత్ర క్రెడిట్‌లు",
 brand_sub:"భూ హక్కుల రికార్డు పోర్టల్",p_cm_n:"శ్రీ ఎ. రేవంత్ రెడ్డి",p_cm_r:"గౌరవ ముఖ్యమంత్రి, తెలంగాణ",p_rm_n:"శ్రీ పొంగులేటి శ్రీనివాస రెడ్డి",p_rm_r:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం, సమాచార & పౌర సంబంధాల శాఖ మంత్రి",
 pop_text:"అక్షర పరిమాణం",skip:"ప్రధాన కంటెంట్‌కు వెళ్ళండి",pop_lang:"భాష",pop_login:"లాగిన్",cit_desc:"ఆధార్, ఓటీపీ",dep_desc:"రెవెన్యూ అధికారులు, బ్యాంకులు",
 l_cm:"గౌరవ ముఖ్యమంత్రి<br>తెలంగాణ ప్రభుత్వం",l_tr:"తెలంగాణ రైజింగ్",l_trs:"క్యూర్ · ప్యూర్ · రేర్",l_rm:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం,<br>సమాచార & పౌర సంబంధాల శాఖ మంత్రి",q_lab:"భూ భారతిపై సందేశం",q_sub:"పోర్టల్‌లోని సందేశం",q_src:"మూలం చూడండి",q_full:"పూర్తి సందేశం చదవండి",
@@ -1235,6 +1280,15 @@ hsDots.forEach((d,j)=>d.onclick=()=>{hsShow(j);hsPlan()});
 $('hs-pp').onclick=()=>{hsPaused=!hsPaused;hsLabel();hsPlan()};
 const _slHs=setLang;setLang=function(l){_slHs(l);hsLabel()};
 addEventListener('load',()=>{hsLoad(1);hsPlan()});
+
+/* ── footer: share, copy link, back to top ── */
+(()=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
+  const map={wa:'https://wa.me/?text='+t+'%20'+u,x:'https://twitter.com/intent/tweet?url='+u+'&text='+t,fb:'https://www.facebook.com/sharer/sharer.php?u='+u};
+  document.querySelectorAll('[data-share]').forEach(a=>a.href=map[a.dataset.share]);})();
+$('ft-copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(location.href)}catch(e){ok=false}
+  $('ft-copied').textContent=ok?(lang==='te'?'లింక్ కాపీ అయింది':'Link copied'):(lang==='te'?'కాపీ కాలేదు':'Could not copy the link')};
+$('ft-top').onclick=()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('main').focus({preventScroll:true})};
+new IntersectionObserver(es=>$('totop').classList.toggle('at-footer',es[0].isIntersecting),{threshold:.15}).observe(document.querySelector('footer.site'));
 
 /* ── init ── */
 renderMsg(false);splitAbout();headTheme();applyA11y();renderA11y();window.__a11yReady=true;
