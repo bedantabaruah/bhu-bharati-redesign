@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Redesign concept: Bhu Bharati – Record of Rights | Revenue Department, Government of Telangana</title>
+<meta name="description" content="Bhu Bharati is the Revenue Department's land records portal for Telangana. View ROR-1B, register land, apply for mutation, see land parcel maps, correct land records and file appeals.">
+<link rel="icon" href="assets/official/telangana-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Display:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-adloor-sunset.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ux4g-font-family:"Noto Sans","Noto Sans Telugu",sans-serif;
+  --ux4g-font-family-display:"Noto Sans Display","Noto Sans","Noto Sans Telugu",sans-serif;
+  --ink:#161A36; --navy:#2E3466; --slate:#5A5F7A; --sky:#86A0C6; --sky-ink:#5674A8; --pale:#C8D8F0;
+  --cream:#F4F1EB; --line:#DADDE8; --blue:#1E4FA8; --footer:#1B3A8C;
+  /* card colours used on the live site */
+  --c-info:#0D6EFD; --c-reg:#6F42C1; --c-sur:#198754; --c-rev:#20C997; --c-app:#6B7BB8;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --fs:16px; --hh:96px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body,button,input,select,textarea{font-family:var(--ux4g-font-family)}
+body{margin:0;background:#fff;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+html[lang="te"] body{line-height:1.8}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1780px;margin:0 auto;padding:0 clamp(20px,4vw,76px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+[data-head="dark"] :focus-visible,.menu :focus-visible,.totop:focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:12px 16px;border-radius:8px;z-index:200;font-weight:600}
+.skip:focus{left:8px}
+
+/* type */
+.disp{font-family:var(--ux4g-font-family-display);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0;color:var(--navy)}
+.disp em{font-style:italic;font-weight:300}
+[data-head="dark"] .disp{color:var(--cream)}
+html[lang="te"] .disp{letter-spacing:0;line-height:1.3}
+html[lang="te"] .disp em{font-style:normal}
+.h2{font-size:clamp(2.5rem,5.2vw,5.5rem)}
+.trk{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+html[lang="te"] .trk{letter-spacing:.02em;text-transform:none;font-size:.8125rem}
+.lead{font-size:clamp(1rem,1.2vw,1.1875rem);color:var(--slate);line-height:1.7;margin:0;max-width:48ch}
+[data-head="dark"] .lead{color:#B9C0D8}
+
+/* cross marker + rule row */
+.x{display:inline-block;width:12px;height:12px;position:relative;color:var(--sky-ink);flex:none}
+.x::before,.x::after{content:"";position:absolute;left:50%;top:-1px;width:1.5px;height:14px;background:currentColor;transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.x.sm{width:8px;height:8px}.x.sm::before,.x.sm::after{height:9px}
+[data-head="dark"] .x{color:var(--sky)}
+.rule{display:flex;align-items:center;gap:22px;color:var(--slate);margin-bottom:clamp(40px,5vw,72px)}
+.rule::before{content:"";width:clamp(40px,7vw,114px);height:1px;background:#B4BACB}
+.rule i{flex:1;height:1px;background:#B4BACB}
+[data-head="dark"] .rule{color:#A9B3D1}
+[data-head="dark"] .rule::before,[data-head="dark"] .rule i{background:rgba(255,255,255,.22)}
+
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:0 32px;border-radius:10px;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+html[lang="te"] .b{letter-spacing:.02em;text-transform:none;font-size:.9375rem}
+.b .ar{transition:transform .6s var(--ease)}
+.b:hover .ar{transform:translateX(4px)}
+.b-light{background:var(--cream);color:var(--ink)}
+.b-light:hover{background:#fff}
+.b-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.b-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.lnk{display:inline-flex;align-items:center;gap:12px;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--navy);min-height:44px;border-bottom:1px solid currentColor}
+html[lang="te"] .lnk{letter-spacing:.02em;text-transform:none;font-size:.9375rem}
+.lnk:hover{color:var(--blue)}
+.lnk .ar{transition:transform .6s var(--ease)}
+.lnk:hover .ar{transform:translateX(4px)}
+[data-head="dark"] .lnk{color:var(--cream)}
+
+/* glass */
+.glass-d{background:linear-gradient(135deg,rgba(45,52,104,.72),rgba(28,32,68,.78));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.14);color:#fff}
+.glass-l{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(244,246,251,.8));-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.7)}
+
+/* ───── header (DBIM style: lockup, leadership, utility buttons) ───── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:55;height:var(--hh);color:#fff;border-bottom:1px solid transparent;transition:background .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease),box-shadow .6s var(--ease)}
+.hdr.solid{background:#fff;color:var(--ink);border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(22,26,54,.06)}
+.hdr:not(.solid) :focus-visible{outline-color:#fff}
+.hdr>.wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.h-left{display:flex;align-items:center;gap:clamp(16px,2vw,36px);min-width:0}
+.lockup{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;flex:none}
+.lockup img{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
+.lockup img.bb{background:none;margin-left:-4px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:var(--ux4g-font-family-display);font-weight:600;font-size:1.3125rem;letter-spacing:.12em}
+.hdr.solid .brand b{color:var(--navy)}
+.brand small{font-size:.875rem;margin-top:5px;font-weight:400;opacity:.85}
+.hdr.solid .brand small{color:var(--slate);opacity:1}
+.h-right{display:flex;align-items:center;gap:10px;flex:none}
+.hw{position:relative}
+.hbtn{height:52px;min-width:52px;padding:0;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
+.hbtn:hover{background:rgba(255,255,255,.18)}
+.hdr.solid .hbtn{background:#fff;border-color:var(--line);color:var(--ink)}
+.hdr.solid .hbtn:hover{background:#F1F4FA}
+.hbtn[aria-expanded="true"]{border-color:currentColor}
+.menu-b{display:flex;gap:12px;padding:0 24px}
+.aa{font-weight:700;font-size:1.0625rem}.aa small{font-size:.75rem}
+.hbtn.user{width:56px;height:56px;border-radius:50%;background:var(--blue);border-color:var(--blue);color:#fff}
+.hdr.solid .hbtn.user{background:var(--blue);border-color:var(--blue);color:#fff}
+.hbtn.user:hover,.hdr.solid .hbtn.user:hover{background:var(--navy);border-color:var(--navy)}
+.pop{position:absolute;top:calc(100% + 12px);right:0;min-width:260px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(22,26,54,.18);padding:10px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility .4s;z-index:5}
+.pop.open{opacity:1;visibility:visible;transform:none}
+.pop h3{margin:6px 14px 8px;color:var(--slate)}
+.pi{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:8px 14px;border-radius:8px;background:none;border:0;text-align:left;color:var(--ink);text-decoration:none;font-size:.9375rem;cursor:pointer}
+.pi:hover{background:#F1F4FA}
+.pi b{display:block;font-weight:600}
+.pi small{display:block;color:var(--slate);font-size:.8125rem}
+.pi .ck{width:18px;height:18px;border-radius:50%;border:1.5px solid #B4BACB;flex:none}
+.pi[aria-pressed="true"]{color:var(--blue);font-weight:600}
+.pi[aria-pressed="true"] .ck{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 45%,transparent 50%)}
+.sizes{display:flex;gap:6px;padding:0 6px 6px}
+.sizes .pi{justify-content:center;border:1px solid var(--line);font-weight:600}
+.menu-btn{display:flex;align-items:center;gap:14px;background:none;border:0;color:inherit;cursor:pointer;min-height:44px;padding:0 6px}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:90;background:var(--ink);color:#fff;overflow:auto;padding:22px clamp(20px,4vw,76px) 48px;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.menu.open{opacity:1;visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center;height:80px;padding:0 12px 0 clamp(16px,1.6vw,28px);border-bottom:1px solid rgba(255,255,255,.14)}
+.menu-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,120px);padding-top:clamp(40px,6vw,88px)}
+.menu-big{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu-big li{counter-increment:m;border-bottom:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.menu.open .menu-big li{opacity:1;transform:none}
+.menu.open .menu-big li:nth-child(2){transition-delay:.06s}.menu.open .menu-big li:nth-child(3){transition-delay:.12s}
+.menu.open .menu-big li:nth-child(4){transition-delay:.18s}.menu.open .menu-big li:nth-child(5){transition-delay:.24s}.menu.open .menu-big li:nth-child(6){transition-delay:.3s}
+.menu-big a{display:flex;align-items:baseline;gap:24px;padding:16px 0;color:var(--cream);text-decoration:none;font-family:var(--ux4g-font-family-display);font-size:clamp(1.75rem,3.6vw,3.5rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;transition:color .4s var(--ease),padding .6s var(--ease)}
+.menu-big a::before{content:"0" counter(m);font-family:var(--ux4g-font-family);font-size:.75rem;letter-spacing:.16em;color:var(--sky);font-weight:600}
+.menu-big a:hover{color:var(--pale);padding-left:10px}
+.menu h2{color:#A9B3D1;margin:0 0 18px}
+.menu p{color:#B9C0D8;line-height:1.8;margin:0 0 28px;max-width:40ch}
+.menu .btns{flex-direction:column;align-items:flex-start}
+.menu .help-l{margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.menu .help-l a{color:#fff;font-size:1.5rem;font-family:var(--ux4g-font-family-display);text-decoration:none}
+
+/* ───── hero ───── */
+.hero{position:relative;min-height:max(720px,100vh);color:var(--cream);overflow:hidden;isolation:isolate;display:flex}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 70%;z-index:-2;animation:settle 3s var(--ease) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(22,26,54,.86) 0%,rgba(22,26,54,.6) 45%,rgba(22,26,54,.36) 100%),
+  linear-gradient(180deg,rgba(22,26,54,.55) 0%,rgba(22,26,54,0) 30%,rgba(22,26,54,.5) 100%)}
+.hero-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,30vw,540px);gap:clamp(32px,4vw,72px);align-items:end;padding-top:calc(var(--hh) + 40px);padding-bottom:clamp(32px,4vw,52px)}
+.hero-main{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.leaders{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.js .leader{opacity:0;transform:translateY(28px);animation:lead-in 1.4s var(--ease) forwards}
+.js .leader:nth-child(1){animation-delay:.5s}.js .leader:nth-child(2){animation-delay:.65s}.js .leader:nth-child(3){animation-delay:.8s}
+@keyframes lead-in{to{opacity:1;transform:none}}
+.leader{display:flex;align-items:center;gap:20px;padding:14px 24px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px rgba(8,10,28,.22);color:#fff;text-shadow:0 1px 10px rgba(8,10,28,.45)}
+.leader img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;border:4px solid rgba(255,255,255,.92);flex:none;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.leader .badge{width:84px;height:84px;margin:0;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.92);display:grid;place-items:center;flex:none;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.leader .badge img{width:58px;height:auto;border-radius:0;border:0;box-shadow:none;background:none;object-fit:contain}
+.leader b{display:block;font-size:1.1875rem;font-weight:600;line-height:1.3}
+.leader span{display:block;color:#D6DCEB;font-size:.9375rem;line-height:1.45;margin-top:4px}
+html[lang="te"] .leader span{line-height:1.7}
+@media (max-width:1100px){.hero-in{grid-template-columns:1fr}.leaders{grid-template-columns:repeat(3,minmax(0,1fr))}.leader{flex-direction:column;text-align:center;align-items:center}}
+@media (max-width:760px){.leaders{grid-template-columns:1fr}.leader{flex-direction:row;text-align:left}.leader img{width:72px;height:72px}.leader .badge{width:72px;height:72px;margin:0}.leader .badge img{width:46px}}
+.hero h1{font-family:var(--ux4g-font-family-display);font-weight:600;font-size:clamp(3rem,6.2vw,7rem);line-height:.92;letter-spacing:-.045em;margin:0;position:relative;z-index:2}
+.hero h1>span{display:block;overflow:hidden;padding-bottom:.06em;padding-right:.12em}
+.hero h1>span>span{display:block}
+.js .hero h1>span>span{transform:translateY(110%);animation:rise 1.6s var(--ease) forwards}
+.js .hero h1>span:nth-child(2)>span{animation-delay:.15s}
+.js .hero h1>span:nth-child(3)>span{animation-delay:.3s}
+@keyframes rise{to{transform:none}}
+.hero h1 .it{font-style:italic;font-weight:300;padding-left:clamp(0px,9vw,180px);letter-spacing:-.03em}
+html[lang="te"] .hero h1{font-size:clamp(2.5rem,6.2vw,6.25rem);line-height:1.25;letter-spacing:0}
+html[lang="te"] .hero h1 .it{font-style:normal}
+.hero-card{position:relative;z-index:1;max-width:780px;margin-top:-26px;border-radius:16px;padding:clamp(28px,3vw,48px)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#B9C0D8;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:24px}
+.hc-top .seal{display:flex;align-items:center;gap:14px}
+.hc-top .seal img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.hero-card p{font-size:clamp(1.0625rem,1.3vw,1.3125rem);line-height:1.65;margin:0 0 32px;color:#EEF0F7}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ───── announcements ───── */
+.ann{border-bottom:1px solid var(--line)}
+.ann .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,48px);align-items:center;min-height:104px;padding-top:20px;padding-bottom:20px}
+.ann-l{display:flex;align-items:center;gap:14px;color:var(--navy);margin:0}
+.ann-dot{width:10px;height:10px;border-radius:50%;background:#DC3545;box-shadow:0 0 0 5px rgba(220,53,69,.18)}
+.ann .wrap{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vw,40px);min-height:96px}
+.ann-l{white-space:nowrap}
+.mq{position:relative;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq.paused .mq-track{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;flex:none}
+.mq-set>span{display:inline-flex;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px);white-space:nowrap;color:var(--ink);font-size:1.125rem}
+.mq-set>span::after{content:"";width:8px;height:8px;border:1.5px solid var(--sky-ink);transform:rotate(45deg);flex:none}
+.mq a{font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+.mq-b{width:48px;height:48px;border-radius:50%;border:1px solid #B4BACB;background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;flex:none;transition:background .4s var(--ease),color .4s var(--ease)}
+.mq-b:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+html.still .mq-track{animation:none!important}
+html.still .mq{overflow-x:auto}
+
+/* ───── quote (messages) ───── */
+.quote{background:var(--ink);color:#fff;padding:clamp(88px,9vw,150px) 0}
+.q-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;max-width:1400px;margin:0 auto}
+.q-who{margin:0;text-align:center;width:clamp(200px,18vw,280px)}
+.q-photo{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 16%;border:6px solid #fff;background:#B9BCC6;margin:0 auto 22px}
+.q-who b{display:block;font-size:1.25rem;font-weight:600}
+.q-who span{display:block;color:#C9CEDF;margin-top:4px}
+.q-mark{display:block;font-family:var(--ux4g-font-family-display);font-style:italic;font-weight:600;font-size:6rem;line-height:1;height:.55em;overflow:hidden;color:var(--sky);margin-bottom:26px}
+.q-text{font-size:clamp(1.75rem,2.6vw,2.75rem);line-height:1.38;font-weight:400;margin:0;color:#fff;max-width:32ch}
+html[lang="te"] .q-text{line-height:1.65;font-size:clamp(1.5rem,2.2vw,2.25rem)}
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);margin-top:clamp(28px,3vw,44px);padding-top:28px}
+.q-meta .trk{display:block;color:#fff;font-size:.8125rem}
+.q-sub{display:block;color:#C9CEDF;margin-top:6px;font-size:.9375rem}
+.q-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.q-nav{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease)}
+.q-nav:hover{background:rgba(255,255,255,.12)}
+.q-count{color:#C9CEDF;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.qbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;margin-left:12px;border:1px solid rgba(255,255,255,.75);border-radius:8px;color:#fff;text-decoration:none;transition:background .5s var(--ease),color .5s var(--ease)}
+.q-meta a.qbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;line-height:1;white-space:nowrap}
+.qbtn svg{flex:none}
+.qbtn:hover{background:#fff;color:var(--ink)}
+.q-dots{display:flex;align-items:center;gap:4px}
+.q-dots button{width:56px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.q-dots button::after{content:"";display:block;width:44px;height:4px;border-radius:3px;background:linear-gradient(#fff,#fff) left/0 100% no-repeat,rgba(255,255,255,.35)}
+.q-dots button[aria-pressed="true"]::after{animation:qfill 10s linear forwards}
+@keyframes qfill{to{background-size:100% 100%}}
+.quote.q-hold .q-dots button::after{animation-play-state:paused}
+html.still .q-dots button[aria-pressed="true"]::after{animation:none;background:#fff}
+.q-pp{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .4s var(--ease)}
+.q-pp:hover{background:rgba(255,255,255,.14)}
+.q-full{margin-top:22px;color:#C9CEDF}
+.q-full summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:underline;text-underline-offset:5px}
+.q-full p{line-height:1.85;max-width:72ch;margin:12px 0 0}
+html[lang="te"] .q-orig{display:none}
+.swap{transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.swap.out{opacity:0;transform:translateY(16px)}
+
+/* ───── about (mission layout) ───── */
+.mission{padding:clamp(80px,9vw,140px) 0}
+.mission .wrap{display:grid;grid-template-columns:minmax(0,5fr) 1px minmax(0,7fr) 40px;gap:clamp(28px,3.4vw,64px);align-items:start}
+.photo{border-radius:14px;overflow:hidden;aspect-ratio:69/83;margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.vline{background:var(--line);align-self:stretch}
+.mf{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.75rem,3.1vw,3.4rem);line-height:1.18;letter-spacing:-.02em;margin:0 0 clamp(28px,3vw,40px);color:var(--navy)}
+html[lang="te"] .mf{line-height:1.55;letter-spacing:0;font-size:clamp(1.5rem,2.6vw,2.75rem)}
+.js .mf .w{color:#9DA1B6;transition:color .9s var(--ease)}
+.js .mf .w.on{color:var(--navy)}
+.mission .lead{max-width:60ch}
+.stats{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats li{padding:40px 24px 48px;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0;padding-left:24px}
+.stats .trk{color:var(--slate);display:block;min-height:2.6em}
+.stats b{display:block;font-family:var(--ux4g-font-family-display);font-weight:300;font-size:clamp(2.5rem,4.4vw,4.75rem);line-height:1;letter-spacing:-.03em;color:var(--navy);margin-top:14px;font-variant-numeric:tabular-nums}
+.stats li:first-child b{color:var(--sky-ink)}
+.stats small{display:block;margin-top:12px;color:var(--slate);font-size:.8125rem}
+.side-l{writing-mode:vertical-rl;display:flex;align-items:center;gap:16px;color:var(--slate);justify-self:end}
+.side-l::before,.side-l::after{content:"";width:1px;height:44px;background:#B4BACB}
+
+/* ───── farmer services catalogue ───── */
+.catalog{padding:0 0 clamp(96px,10vw,160px)}
+.cat-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.notice{display:flex;gap:20px;align-items:flex-start;margin:clamp(32px,4vw,56px) 0 28px;padding:22px 26px;border-radius:14px;background:#F1F4FA;border-left:3px solid var(--c-info);max-width:1100px}
+.notice .i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c-info);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--ux4g-font-family-display)}
+.notice p{margin:0;line-height:1.7;color:var(--ink)}
+.cat-ctrl{display:flex;align-items:center;gap:16px;color:var(--navy)}
+.count{font-variant-numeric:tabular-nums;min-width:72px;text-align:center}
+.rnd{width:56px;height:56px;border-radius:50%;border:1px solid #B4BACB;background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
+.rnd:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(20px,4vw,76px);padding:4px clamp(20px,4vw,76px) 20px;margin:0;list-style:none;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail li{scroll-snap-align:start;flex:0 0 clamp(300px,27vw,520px)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,40vw,720px);height:100%;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;padding:18px}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s var(--ease)}
+.card:hover img{transform:scale(1.06)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,26,54,.55) 0%,rgba(22,26,54,0) 24%,rgba(22,26,54,0) 45%,rgba(22,26,54,.5) 100%)}
+.pill{position:absolute;left:22px;top:24px;display:inline-flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.card-panel{border-radius:12px;padding:26px 28px 22px;background:linear-gradient(135deg,rgba(40,36,48,.7),rgba(28,32,58,.74));-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--c)}
+.card-panel h3{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.5rem,1.9vw,2.125rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px}
+.card-panel p{margin:0 0 18px;color:#DDE1EC;font-size:.9375rem;line-height:1.65}
+.card-meta{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);color:#E1E5F0}
+.card-meta .ar{transition:transform .6s var(--ease)}
+.card:hover .card-meta .ar{transform:translateX(5px)}
+
+/* ───── what you can do (two paths layout) ───── */
+.paths{padding:0 0 clamp(96px,10vw,160px);overflow:hidden}
+.paths-head{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.paths-head .lead{justify-self:end}
+.stage{position:relative;margin-top:clamp(40px,5vw,80px)}
+.stage-photo{position:relative;height:clamp(360px,36vw,680px);overflow:hidden}
+.stage-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.stage-photo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,#fff 100%),
+  linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 14%,rgba(255,255,255,0) 86%,#fff 100%)}
+.path-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,40px);margin-top:clamp(-220px,-12vw,-120px);position:relative;z-index:2;align-items:start}
+.pcard{border-radius:16px;padding:clamp(28px,3vw,50px);box-shadow:0 30px 80px rgba(22,26,54,.12)}
+.pcard:nth-child(2){margin-top:clamp(0px,4.4vw,80px)}
+.pcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:clamp(24px,3.4vw,48px)}
+.pcard .trk{display:inline-flex;align-items:center;gap:12px;color:var(--slate)}
+.ring{width:clamp(96px,8vw,140px);height:clamp(96px,8vw,140px);border-radius:50%;border:1px solid #C3C8D8;display:grid;place-items:center;color:var(--sky-ink);flex:none}
+.pcard h3{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.75rem,2.6vw,2.75rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;color:var(--ink)}
+.pcard ul{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line);counter-reset:li}
+.pcard li{counter-increment:li;display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.0625rem}
+.pcard li::before{content:"0" counter(li);font-size:.75rem;font-weight:600;letter-spacing:.14em;color:var(--sky-ink);min-width:24px}
+
+/* ───── initiatives (dark photo, staggered glass cards) ───── */
+.why{position:relative;color:#fff;isolation:isolate;padding:clamp(96px,10vw,180px) 0 clamp(96px,10vw,160px);overflow:hidden}
+.why .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;z-index:-2}
+.why::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,26,54,.9) 0%,rgba(30,40,78,.72) 45%,rgba(22,26,54,.86) 100%)}
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,64px)}
+.why-head{grid-column:2;grid-row:1;position:sticky;top:150px;align-self:start;text-align:right}
+.why-head .rule{flex-direction:row-reverse}
+.why-head .rule::before{display:none}
+.why-head .disp{font-size:clamp(2.5rem,4.6vw,5rem);line-height:1.08}
+.why-head .lead{margin:28px 0 0 auto;text-align:right}
+.why-cards{grid-column:1/3;grid-row:1;list-style:none;margin:320px 0 0;padding:0;display:grid;gap:44px;max-width:1160px}
+.wcard{width:min(680px,100%);border-radius:14px;padding:clamp(28px,3vw,46px)}
+.wcard:nth-child(2){margin-left:clamp(0px,10vw,190px)}
+.wcard:nth-child(3){margin-left:clamp(0px,22vw,420px)}
+.wcard:nth-child(4){margin-left:clamp(0px,4vw,76px)}
+.wcard .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:clamp(24px,3vw,44px)}
+.wcard .top img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.1)}
+.wcard .num{font-family:var(--ux4g-font-family-display);font-weight:300;font-size:3rem;line-height:1;color:var(--sky)}
+.wcard h3{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.5rem,2vw,2.125rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px}
+.wcard h3 small{display:block;font-family:var(--ux4g-font-family);font-size:.875rem;color:var(--sky);margin-top:6px;letter-spacing:0;font-weight:500}
+.wcard p{margin:0;color:#C9CEDF;font-size:1.0625rem;line-height:1.75}
+.wcard .lnk{margin-top:22px}
+
+/* ───── application flows (process layout) ───── */
+.process{background:var(--ink);color:#fff;padding:clamp(96px,10vw,160px) 0}
+.proc-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,96px)}
+.process .disp{font-size:clamp(2.5rem,4.6vw,5rem)}
+.pick label{display:block;color:#A9B3D1;margin-bottom:12px}
+.pick .sel{position:relative}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:64px;padding:0 56px 0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:1.125rem;cursor:pointer}
+.pick select option{color:var(--ink)}
+.pick .sel::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.proc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4vw,76px);align-items:start}
+.frame{position:relative;aspect-ratio:1/0.95;border:1px solid rgba(255,255,255,.16)}
+.frame>i{position:absolute;width:36px;height:36px;border-color:#fff;border-style:solid;border-width:0}
+.frame>i:nth-of-type(1){left:-1px;top:-1px;border-left-width:1.5px;border-top-width:1.5px}
+.frame>i:nth-of-type(2){right:-1px;top:-1px;border-right-width:1.5px;border-top-width:1.5px}
+.frame>i:nth-of-type(3){left:-1px;bottom:-1px;border-left-width:1.5px;border-bottom-width:1.5px}
+.frame>i:nth-of-type(4){right:-1px;bottom:-1px;border-right-width:1.5px;border-bottom-width:1.5px}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:37%;text-align:center;pointer-events:none}
+.ctr b{display:block;font-family:var(--ux4g-font-family-display);font-weight:300;font-size:clamp(3rem,6.4vw,6rem);line-height:1;letter-spacing:-.03em;color:var(--sky)}
+.ctr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:12px;font-size:clamp(.8125rem,1vw,.9375rem);line-height:1.4;color:#fff}
+.ctr b,.ctr span{transition:opacity .5s var(--ease)}
+.frame-cap{position:absolute;left:28px;top:24px;right:28px;color:#A9B3D1}
+#flowline{stroke:var(--sky);stroke-width:1.5;fill:none;stroke-dasharray:6 8}
+.node .rg{fill:none;stroke:#8A8FA8;stroke-width:1.5;transition:all .8s var(--ease)}
+.node .dt{fill:#8A8FA8;transition:all .8s var(--ease)}
+.node.on .rg{stroke:var(--pale);r:34}
+.node.on .dt{fill:var(--sky);r:10}
+.node text{fill:#A9B3D1;font-family:var(--ux4g-font-family);font-size:13px;letter-spacing:.14em;font-weight:600}
+.node.on text{fill:#fff}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.steps li{display:grid;grid-template-columns:64px 64px 1fr;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,.16);padding:clamp(18px,2vw,30px) 0;color:#8A8FA8;opacity:0;transform:translateY(18px)}
+.steps.show li{opacity:1;transform:none;transition:color .6s var(--ease),opacity 1s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.steps .n{font-size:.8125rem;letter-spacing:.18em;font-weight:600}
+.steps .ic{color:#8A8FA8;transition:color .6s var(--ease)}
+.steps .t{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:clamp(1.25rem,1.9vw,1.875rem);line-height:1.25;letter-spacing:-.01em}
+.steps li.on,.steps li:hover{color:var(--cream)}
+.steps li.on .ic,.steps li:hover .ic{color:var(--pale)}
+.proc-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+.proc-foot p{margin:0;color:#A9B3D1;font-size:.9375rem;max-width:44ch}
+
+/* ───── in the news ───── */
+.news{padding:clamp(96px,10vw,160px) 0}
+.news-head{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.news-head .lead{justify-self:end}
+.news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.post{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.post .ph{aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:22px;background:#F1F4FA;border:1px solid var(--line)}
+.post .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.6s var(--ease)}
+.post:hover .ph img{transform:scale(1.05)}
+.post .trk{color:var(--slate)}
+.post h3{font-family:var(--ux4g-font-family-display);font-weight:500;font-size:1.5rem;line-height:1.25;letter-spacing:-.01em;margin:12px 0 12px;color:var(--navy)}
+html[lang="te"] .post h3{line-height:1.5}
+.post:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.post p{margin:0 0 20px;color:var(--slate);line-height:1.65}
+.post .lnk{margin-top:auto;align-self:flex-start}
+.all{background:var(--ink);color:#fff;border-radius:12px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.all .disp{color:var(--cream);font-size:clamp(2rem,2.6vw,2.75rem)}
+.all p{color:#B9C0D8;margin:20px 0 32px;line-height:1.65}
+.all .lnk{color:#fff}
+
+/* ───── footer (blue) ───── */
+footer.site{background:var(--footer);color:#fff;overflow:hidden}
+.f-word{font-family:var(--ux4g-font-family-display);font-weight:600;font-size:clamp(4rem,14vw,15rem);line-height:.86;letter-spacing:-.05em;margin:0;padding-top:clamp(64px,7vw,110px);color:#fff}
+.f-word em{font-style:italic;font-weight:300}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:clamp(48px,5vw,80px) 0;border-bottom:1px solid rgba(255,255,255,.22)}
+footer .trk{color:var(--pale);margin:0 0 18px}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{color:#fff;text-decoration:none;display:inline-block;padding:7px 0}
+footer a:hover{text-decoration:underline;text-underline-offset:5px}
+footer p{margin:0 0 16px;color:#D6E0F5;line-height:1.75;max-width:52ch}
+.f-lock{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.f-lock img{width:56px;height:56px;border-radius:50%;background:#fff}
+.f-lock img.rising{width:auto;height:56px;border-radius:8px;padding:5px}
+.f-lock b{font-family:var(--ux4g-font-family-display);font-size:1.125rem;font-weight:600;letter-spacing:.06em;line-height:1.3}
+.nic{display:inline-flex;align-items:center;gap:14px}
+.nic img{height:34px;width:auto}
+.maker{display:inline-flex;align-items:center;gap:12px}
+.maker img{height:24px;width:auto;display:block}
+.f-call{font-family:var(--ux4g-font-family-display);font-size:1.75rem;font-weight:500;letter-spacing:-.01em}
+.f-pol{display:flex;gap:24px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22);font-size:.9375rem}
+.f-bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 0;color:#D6E0F5;font-size:.875rem}
+.credits{padding:0 0 32px;color:#D6E0F5;font-size:.875rem}
+.credits summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:underline;text-underline-offset:5px}
+.credits ul{columns:2;column-gap:40px;margin-top:12px}
+.credits li{break-inside:avoid;padding:4px 0}
+.credits a{padding:0;text-decoration:underline}
+.totop{position:fixed;right:clamp(16px,2.4vw,40px);bottom:clamp(16px,2.4vw,40px);z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+
+/* ───── accessibility options drawer [UX4G-P08 drawer pattern, GIGW-A21/A22/A33, DBIM-A11Y] ───── */
+.a11y-scrim{position:fixed;inset:0;z-index:110;background:rgba(10,12,30,.55);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.a11y-scrim.open{opacity:1;visibility:visible}
+.a11y{position:fixed;top:0;right:0;bottom:0;z-index:120;width:min(500px,100vw);display:flex;flex-direction:column;background:#F4F7FC;color:var(--ink);box-shadow:-30px 0 80px rgba(10,12,30,.35);transform:translateX(105%);visibility:hidden;transition:transform .7s var(--ease),visibility .7s}
+.a11y.open{transform:none;visibility:visible}
+.a11y :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.a11y-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 18px 0 26px;background:var(--ink);color:#fff;flex:none}
+.a11y-top h2{margin:0;font-family:var(--ux4g-font-family-display);font-weight:600;font-size:1.375rem;letter-spacing:-.01em}
+.a11y-top :focus-visible{outline-color:#fff}
+.a11y-x{width:48px;height:48px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease)}
+.a11y-x:hover{background:rgba(255,255,255,.14)}
+.a11y-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line);flex:none;color:var(--slate)}
+.vt{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:#fff}
+.vt button{width:52px;height:44px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.vt button[aria-pressed="true"]{background:#DCE6FA;color:var(--blue)}
+.a11y-body{flex:1;overflow-y:auto;padding:18px 20px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.asec{background:#E8EEF9;border-radius:16px;padding:4px 14px 16px}
+.asec-t{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;background:none;border:0;cursor:pointer;color:var(--ink);font:600 1.0625rem var(--ux4g-font-family);text-align:left;padding:0 4px}
+.asec-t .lbl{display:flex;align-items:center;gap:14px}
+.asec-t .pic{width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.asec-t .chev{transition:transform .5s var(--ease);flex:none}
+.asec-t[aria-expanded="false"] .chev{transform:rotate(180deg)}
+.asec-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 0 0}
+.asec-b[hidden]{display:none}
+.asec-b.pf{grid-template-columns:1fr 1fr}
+.asec-note{grid-column:1/-1;margin:0 4px 4px;color:var(--slate);font-size:.875rem}
+.ai{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #D5DCEB;border-radius:12px;padding:12px 6px;cursor:pointer;color:var(--ink);font:500 .875rem/1.3 var(--ux4g-font-family);text-align:center;transition:border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.ai svg{flex:none;color:var(--ink)}
+.ai:hover{border-color:var(--blue)}
+.ai[aria-pressed="true"]{border-color:var(--blue);background:#EAF1FF;box-shadow:inset 0 0 0 1px var(--blue);color:var(--navy)}
+.ai[aria-pressed="true"] svg{color:var(--blue)}
+.ai[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.ai.pfi{min-height:64px;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 14px;text-align:left}
+.dashes{display:flex;gap:4px}
+.dashes i{width:22px;height:4px;border-radius:3px;background:#CDD5E6}
+.dashes i.on{background:var(--blue)}
+.a11y.list .asec-b{grid-template-columns:1fr}
+.a11y.list .ai{flex-direction:row;justify-content:flex-start;min-height:60px;text-align:left;padding:8px 16px;gap:16px}
+.a11y.list .ai .dashes{margin-left:auto}
+.a11y-stat{padding:10px 24px;background:#FFF8D6;border-top:1px solid #E8D88A;font-size:.875rem;flex:none}
+.a11y-stat:empty{display:none}
+.a11y-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;background:#fff;border-top:1px solid var(--line)}
+.a11y-reset{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:10px;border:0;background:#DCE6FA;color:var(--navy);font:600 1rem var(--ux4g-font-family);cursor:pointer}
+.a11y-reset:hover{background:#C9D8F5}
+.a11y-need{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.hbtn.on{position:relative}
+.hbtn.on::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#FFC107;box-shadow:0 0 0 2px var(--ink)}
+.hdr.solid .hbtn.on::after{box-shadow:0 0 0 2px #fff}
+
+/* ── effects applied by the options ── */
+html[data-lh="1"] body *{line-height:1.7!important}
+html[data-lh="2"] body *{line-height:1.95!important}
+html[data-lh="3"] body *{line-height:2.25!important}
+html[data-ts="1"] body *{letter-spacing:.06em!important;word-spacing:.1em!important}
+html[data-ts="2"] body *{letter-spacing:.12em!important;word-spacing:.2em!important}
+html[data-ts="3"] body *{letter-spacing:.18em!important;word-spacing:.3em!important}
+html.a-dys body *{letter-spacing:.05em!important;word-spacing:.16em!important;font-style:normal!important;text-align:left!important}
+html.a-dys body{line-height:1.9}
+html.a-links a:not(.b):not(.hbtn):not(.lockup):not(.skip){text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px;background:#FFF3A3!important;color:#0B1030!important;outline:2px solid #0B1030;outline-offset:1px;border-radius:3px}
+html.a-noimg img{visibility:hidden}
+html.a-noimg .lockup img,html.a-noimg .f-lock img,html.a-noimg .nic img{visibility:visible}
+html.a-inv img,html.a-inv video{filter:invert(1)}
+html.a-dark img,html.a-dark video{filter:invert(1) hue-rotate(180deg)}
+/* sections that are already dark keep their own look in dark mode (double inversion cancels out) */
+html.a-dark :is(.hero,.quote,.why,.process,footer.site,.menu,.totop,.hdr:not(.solid)){filter:invert(1) hue-rotate(180deg)}
+html.a-dark :is(.hero,.quote,.why,.process,footer.site,.menu,.hdr:not(.solid)) :is(img,video){filter:none}
+html.a-cur,html.a-cur *{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'><path d='M5 2l14 10-6 1.2 3.5 7-3 1.5-3.5-7L5 19z' fill='black' stroke='white' stroke-width='1.5' stroke-linejoin='round'/></svg>") 4 2,auto!important}
+html.a-cur a,html.a-cur button,html.a-cur summary,html.a-cur select,html.a-cur label,html.a-cur [role="button"]{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'><path d='M5 2l14 10-6 1.2 3.5 7-3 1.5-3.5-7L5 19z' fill='%231E4FA8' stroke='white' stroke-width='1.5' stroke-linejoin='round'/></svg>") 4 2,pointer!important}
+#mag{position:fixed;z-index:130;display:none;max-width:min(520px,90vw);background:#fff;color:#0B1030;border:3px solid var(--blue);border-radius:14px;padding:14px 20px;font-size:2rem;line-height:1.35;font-weight:500;box-shadow:0 24px 60px rgba(10,12,30,.35);pointer-events:none}
+#rg{position:fixed;z-index:95;left:0;width:100vw;height:76px;top:40vh;box-shadow:0 0 0 100vmax rgba(8,10,28,.58);border-top:3px solid #FFC107;border-bottom:3px solid #FFC107;pointer-events:none;display:none}
+#fm{position:fixed;z-index:95;box-shadow:0 0 0 100vmax rgba(8,10,28,.66);border:3px solid #fff;border-radius:10px;pointer-events:none;display:none;transition:top .25s var(--ease),left .25s var(--ease),width .25s var(--ease),height .25s var(--ease)}
+@media (prefers-reduced-motion:reduce){.a11y,.a11y-scrim{transition:none}}
+@media print{.a11y,.a11y-scrim,#mag,#rg,#fm{display:none!important}}
+@media (max-width:420px){.asec-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ───── unofficial-concept notice ───── */
+.concept{position:fixed;left:0;right:0;bottom:0;z-index:100;min-height:36px;display:flex;align-items:center;justify-content:center;padding:6px 16px;background:#FFC107;color:#150202;font-size:.8125rem;font-weight:600;line-height:1.4;text-align:center}
+.concept a{color:#150202;margin-left:6px;text-decoration:underline}
+body{padding-bottom:36px}
+.hero-in{padding-bottom:clamp(64px,6vw,80px)!important}
+.totop{bottom:52px!important}
+.a11y{bottom:0}
+@media print{.concept{position:static}}
+
+/* ───── slow scroll reveal ───── */
+.js .rv{opacity:0;transform:translate3d(0,72px,0);transition:opacity 1.6s var(--ease) var(--d,0s),transform 2s var(--ease) var(--d,0s)}
+.js .rv-h{opacity:0;transform:translate3d(0,48px,0);clip-path:inset(0 0 100% 0);transition:opacity 1.4s var(--ease) var(--d,0s),transform 1.8s var(--ease) var(--d,0s),clip-path 1.8s var(--ease) var(--d,0s)}
+.js .rv-img{clip-path:inset(22% 0 0 0 round 14px);opacity:0;transition:clip-path 2.2s var(--ease) var(--d,0s),opacity 1.4s var(--ease) var(--d,0s)}
+.js .rv-img img{transform:scale(1.18);transition:transform 2.6s var(--ease) var(--d,0s)}
+.js .rule i{transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv-h.in{opacity:1;transform:none;clip-path:inset(-10% -10% -25% -10%)}
+.js .rv-img.in{clip-path:inset(0 0 0 0 round 14px);opacity:1}
+.js .rv-img.in img{transform:scale(1)}
+.js .rule.in i{transform:none}
+
+/* responsive */
+@media (max-width:1200px){
+  .mission .wrap{grid-template-columns:1fr}
+  .vline,.side-l{display:none}
+  .photo{aspect-ratio:16/10;position:static}
+  .proc-grid,.proc-head{grid-template-columns:1fr}
+  .frame{max-width:620px}
+  .news-grid{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .menu-b .lbl{display:none}
+  .menu-b{padding:0;width:52px}
+  .q-grid{grid-template-columns:1fr}
+  .q-who{margin:0 auto}
+  .cat-head,.paths-head,.menu-grid,.news-head{grid-template-columns:1fr}
+  .paths-head .lead,.news-head .lead{justify-self:start}
+  .ann .wrap{grid-template-columns:1fr auto}
+  .ann-l{grid-column:1/-1}
+  .path-cards{grid-template-columns:1fr;margin-top:-80px}
+  .pcard:nth-child(2){margin-top:0}
+  .why-grid{grid-template-columns:1fr}
+  .why-head{grid-column:1;position:static;text-align:left}
+  .why-head .rule{flex-direction:row}
+  .why-head .lead{margin-left:0;text-align:left}
+  .why-cards{grid-column:1;grid-row:2;margin-top:48px}
+  .wcard:nth-child(n){margin-left:0}
+  .stats{grid-template-columns:1fr}
+  .stats li{border-left:0;border-top:1px solid var(--line);padding:28px 0}
+  .stats li:first-child{border-top:0;padding-left:0}
+  .steps li{grid-template-columns:40px 48px 1fr;gap:12px}
+  .steps .ic{width:48px;height:48px}
+  .credits ul{columns:1}
+}
+@media (max-width:560px){
+  .hero h1 .it{padding-left:0}
+  :root{--hh:76px}
+  .brand small,.brand b{display:none}
+  .lockup img{width:48px;height:48px}
+  .h-right{gap:6px}
+  .hbtn{height:44px;min-width:44px}
+  .menu-b{width:44px}
+  .hbtn.user{width:44px;height:44px}
+  .qbtn{margin-left:0}
+  .q-meta a.qbtn{width:100%}
+  .news-grid,.f-grid{grid-template-columns:1fr}
+}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.still .rv,html.still .rv-h,html.still .rv-img{opacity:1!important;transform:none!important;clip-path:none!important}
+html.still .rv-img img,html.still .rule i,html.still .hero h1>span>span{transform:none!important}
+html.still .steps li,html.still .leader{opacity:1;transform:none}
+html.still .mf .w{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){
+  .q-dots button[aria-pressed="true"]::after{animation:none;background:#fff}
+  .mq-track{animation:none!important}.mq{overflow-x:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .rv-h,.js .rv-img{opacity:1;transform:none;clip-path:none}
+  .js .rv-img img,.js .rule i,.js .hero h1>span>span{transform:none}
+  .steps li,.js .leader{opacity:1;transform:none}
+  .js .mf .w{color:var(--navy)}
+}
+@media print{.hdr,.menu,.totop,footer .f-word,.cat-ctrl{display:none}.hero{min-height:0;color:#000}.hero::after,.hero .bg{display:none}.hero h1{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<aside class="concept" aria-label="Notice"><span><span data-i18n="concept">Unofficial redesign concept. This is not a government website.</span><a href="https://bhubharati.telangana.gov.in/homePage?lang=en" data-i18n="concept_a">Go to the official portal</a></span></aside>
+
+<!-- icon sprite: isometric line icons, one style -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14 10h28l8 8v30H14Z"/><path d="M42 10v8h8M20 22h18M20 28h22M20 34h12"/><circle cx="44" cy="44" r="7"/><path d="M40 50l-2 8 6-3 6 3-2-8"/></g></symbol>
+    <symbol id="i-entry" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="8" y="12" width="48" height="32" rx="3"/><path d="M14 22h20M14 28h28M14 34h14"/><path d="M4 50h56l-4 4H8Z"/><path d="M44 30l6-6 3 3-6 6h-3Z"/></g></symbol>
+    <symbol id="i-coins" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="32" cy="44" rx="16" ry="6"/><path d="M16 44v-6M48 44v-6"/><ellipse cx="32" cy="38" rx="16" ry="6"/><path d="M16 38v-6M48 38v-6"/><ellipse cx="32" cy="32" rx="16" ry="6"/><path d="M27 14h11M27 14c6 0 8 2 8 5s-2 5-8 5l9 7M27 19h11"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 36 56 48 32 60 8 48Z"/><path d="M32 8v30M24 30l8 8 8-8"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="10" y="14" width="44" height="40" rx="3"/><path d="M10 24h44M22 8v10M42 8v10"/><path d="M18 32h6M29 32h6M40 32h6M18 41h6M29 41h6"/><circle cx="43" cy="44" r="7" fill="currentColor" fill-opacity=".15"/></g></symbol>
+    <symbol id="i-id" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="8" y="16" width="48" height="32" rx="4"/><circle cx="23" cy="30" r="5"/><path d="M15 41c2-5 14-5 16 0M36 26h14M36 32h14M36 38h9"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14 10h28l8 8v36H14Z"/><path d="M42 10v8h8"/><circle cx="32" cy="36" r="10"/><path d="M27 36l4 4 7-8"/></g></symbol>
+    <symbol id="i-go" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 36 56 48 32 60 8 48Z"/><path d="M14 22h30M36 14l8 8-8 8"/></g></symbol>
+    <symbol id="i-print" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M18 24V8h28v16"/><rect x="8" y="24" width="48" height="22" rx="3"/><path d="M18 38h28v18H18Z"/><path d="M24 44h16M24 50h10"/></g></symbol>
+    <symbol id="i-reg" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 38 22 30 38 38 22 46Z"/><path d="M28 30 44 22 60 30 44 38Z" stroke-dasharray="3 3"/><path d="M24 22c6-8 14-8 18-4"/><path d="M38 16l4 2-2 4"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 30 56 42 32 54 8 42Z"/><circle cx="34" cy="20" r="10"/><path d="M41 27l8 8"/></g></symbol>
+    <symbol id="i-village" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 34 58 47 32 60 6 47Z"/><path d="M18 40V28l7-5 7 5v12M36 38V22l9-6 9 6v18"/><path d="M23 40v-5h4v5M42 32h6"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M32 6 52 13v15c0 13-9 23-20 28C21 51 12 41 12 28V13Z"/><path d="M32 20 44 26 32 32 20 26Z"/><path d="M20 26v6l12 6 12-6v-6"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- header: lockup, leadership, utility buttons (transparent over the hero, white after) -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="h-left">
+      <a class="lockup" href="#top" aria-label="Bhu Bharati, Revenue Department, Government of Telangana: home">
+        <img src="assets/official/telangana-emblem.png" alt="" width="56" height="56"><img class="bb" src="assets/official/bhu-bharati-logo.png" alt="" width="56" height="56">
+        <span class="brand"><b>BHU BHARATI</b><small data-i18n="brand_sub">Record of Rights Portal</small></span>
+      </a>
+      </div>
+    <div class="h-right">
+      <button class="hbtn menu-b trk" id="menu-open" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="lbl" data-i18n="menu">Menu</span><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20"/></svg></button>
+      <div class="hw">
+        <button class="hbtn" type="button" aria-expanded="false" aria-controls="pop-text" aria-label="Text size"><span class="aa" aria-hidden="true">A<small>a</small></span></button>
+        <div class="pop" id="pop-text"><h3 class="trk" data-i18n="pop_text">Text size</h3><div class="sizes"><button class="pi" type="button" id="fs-dec" aria-label="Decrease text size">A–</button><button class="pi" type="button" id="fs-rst" aria-label="Reset text size">A</button><button class="pi" type="button" id="fs-inc" aria-label="Increase text size">A+</button></div></div>
+      </div>
+      <button class="hbtn" id="a11y-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y" aria-label="Accessibility options"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5M12 15l-4 7M12 15l4 7"/></svg></button>
+      <div class="hw">
+        <button class="hbtn" type="button" aria-expanded="false" aria-controls="pop-lang" aria-label="Language"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></button>
+        <div class="pop" id="pop-lang"><h3 class="trk" data-i18n="pop_lang">Language</h3><button class="pi" type="button" id="lang-en" aria-pressed="true" lang="en"><span>English</span><i class="ck" aria-hidden="true"></i></button><button class="pi" type="button" id="lang-te" aria-pressed="false" lang="te"><span>తెలుగు</span><i class="ck" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="hw">
+        <button class="hbtn user" type="button" aria-expanded="false" aria-controls="pop-user" aria-label="Sign in"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+        <div class="pop" id="pop-user"><h3 class="trk" data-i18n="pop_login">Sign in</h3><a class="pi" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span><b data-i18n="cit_login">Citizen login</b><small data-i18n="cit_desc">Aadhaar and OTP</small></span><span aria-hidden="true">→</span></a><a class="pi" href="https://bhubharati.telangana.gov.in/DepartmentLoginPage"><span><b data-i18n="dep_login">Department login</b><small data-i18n="dep_desc">Revenue officers and banks</small></span><span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- full-screen menu: the live site's six items, in order -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-top">
+    <a class="lockup" href="#top" style="color:#fff"><img src="assets/official/telangana-emblem.png" alt="" width="56" height="56"><img class="bb" src="assets/official/bhu-bharati-logo.png" alt="" width="56" height="56"><span class="brand"><b>BHU BHARATI</b><small data-i18n="brand_sub">Record of Rights Portal</small></span></a>
+    <button class="menu-btn trk" id="menu-close" type="button" style="color:#fff"><span data-i18n="close">Close</span><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+  </div>
+  <div class="menu-grid">
+    <nav aria-label="Main">
+      <ul class="menu-big">
+        <li><a href="#top" data-i18n="m1">Home</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_about" data-i18n="m2">About Us</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_userManuals" data-i18n="m3">User Manuals</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/Bhubharati_faq" data-i18n="m4">FAQ</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" data-i18n="m5">Citizen Login</a></li>
+        <li><a href="https://bhubharati.telangana.gov.in/DepartmentLoginPage" data-i18n="m6">Department Login</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="trk" data-i18n="m_quick">Sign in</h2>
+      <p data-i18n="m_quickp">Use the Aadhaar-based login (OTP authentication) for all new applications. Revenue officers and banks use the department login.</p>
+      <div class="btns">
+        <a class="b b-light" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="b b-ghost" href="https://bhubharati.telangana.gov.in/DepartmentLoginPage"><span data-i18n="dep_login">Department login</span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="help-l"><h2 class="trk" data-i18n="tb_help">Helpline</h2><a href="tel:+914029313999">+91 40-29313999</a><p style="margin-top:6px" data-i18n="hours">10 AM – 5 PM</p></div>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- 1 · HERO -->
+<section class="hero" id="top" data-head="dark" aria-labelledby="hero-h">
+  <img class="bg" src="assets/img/hero-adloor-sunset.jpg" alt="" width="1920" height="1085" fetchpriority="high">
+  <div class="wrap hero-in">
+    <div class="hero-main">
+    <h1 id="hero-h"><span><span data-i18n="h1a">Your land,</span></span><span><span data-i18n="h1b">clearly</span></span><span class="it"><span data-i18n="h1c">on record.</span></span></h1>
+    <div class="hero-card glass-d rv">
+      <div class="hc-top trk"><span class="seal"><img src="assets/official/bhu-bharati-logo.png" alt="Bhu Bharati seal" width="52" height="52"><span data-i18n="hc_l">Bhu Bharati Act, 2025</span></span><span data-i18n="hc_r">Revenue Department · Telangana</span></div>
+      <p data-i18n="hc_p">The new Record of Rights Act replaces Dharani. Through Bhu Bharati, farmers see their land details transparently and quickly, and get registrations, mutations and succession records through the Revenue Department.</p>
+      <div class="btns">
+        <a class="b b-light" href="#services"><span data-i18n="hc_b1">Farmer services</span><span class="ar" aria-hidden="true">↓</span></a>
+        <a class="b b-ghost" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span></a>
+      </div>
+    </div>
+    </div>
+    <ul class="leaders" aria-label="Government of Telangana">
+      <li class="leader"><img src="assets/official/cm-revanth-reddy.png" alt="" width="96" height="96"><div><b data-i18n="p_cm_n">Sri A. Revanth Reddy</b><span data-i18n="l_cm">Hon’ble Chief Minister<br>Government of Telangana</span></div></li>
+      <li class="leader"><span class="badge"><img src="assets/official/telangana-rising.png" alt="Telangana Rising logo" width="84" height="81"></span><div><b data-i18n="l_tr">Telangana Rising</b><span data-i18n="l_trs">Cure · Pure · Rare</span></div></li>
+      <li class="leader"><img src="assets/official/minister-ponguleti-official.jpg" alt="" width="96" height="96"><div><b data-i18n="p_rm_n">Sri Ponguleti Srinivas Reddy</b><span data-i18n="l_rm">Hon’ble Minister for Revenue &amp; Housing,<br>Information &amp; Public Relations</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 · LATEST ANNOUNCEMENTS & UPDATES (static, not scrolling: GIGW-A25) -->
+<section class="ann" id="announcements" data-head="light" aria-labelledby="ann-h">
+  <div class="wrap">
+    <h2 class="ann-l trk rv" id="ann-h"><span class="ann-dot" aria-hidden="true"></span><span data-i18n="ann_h">Latest announcements &amp; updates</span></h2>
+    <div class="mq rv" id="mq" role="region" aria-label="Latest announcements" tabindex="0"><div class="mq-track"><div class="mq-set"><span><span data-i18n="ann_1">For assistance or inquiries, please contact our toll number at <a href="tel:+914029313999">+91 40-29313999</a> (10 AM – 5 PM).</span></span><span><span data-i18n="ann_2">Use the <strong>Aadhaar-based login (OTP authentication)</strong> for all new applications. The old mobile number login is only for checking the status of submitted applications and completing pending payment, slot booking, document generation and e-KYC.</span></span></div><div class="mq-set" aria-hidden="true"><span><span data-i18n="ann_1">For assistance or inquiries, please contact our toll number at <a href="tel:+914029313999">+91 40-29313999</a> (10 AM – 5 PM).</span></span><span><span data-i18n="ann_2">Use the <strong>Aadhaar-based login (OTP authentication)</strong> for all new applications. The old mobile number login is only for checking the status of submitted applications and completing pending payment, slot booking, document generation and e-KYC.</span></span></div></div></div>
+    <button class="mq-b" id="mq-b" type="button" aria-pressed="false" aria-label="Pause announcements"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="mq-i"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+</section>
+
+<!-- 3 · MESSAGES (quote layout) -->
+<section class="quote" id="message" data-head="dark" aria-labelledby="msg-h">
+  <div class="wrap">
+    <div class="q-grid">
+      <figure class="q-who swap rv" id="q-who"><img class="q-photo" id="q-img" src="assets/official/cm-revanth-reddy.png" alt="" width="192" height="256"><figcaption><b id="q-name"></b><span id="q-role"></span></figcaption></figure>
+      <div class="rv">
+        <h2 class="sr" id="msg-h" data-i18n="msg_h">Messages</h2>
+        <div class="swap" id="q-swap">
+          <span class="q-mark" aria-hidden="true">“</span>
+          <blockquote><p class="q-text" id="q-text"></p></blockquote>
+        </div>
+        <div class="q-meta">
+          <div><span class="trk" data-i18n="q_lab">Message on Bhu Bharati</span><span class="q-sub" data-i18n="q_sub">Translated from the Telugu message on the portal</span></div>
+          <div class="q-act">
+            <span class="q-count trk" id="q-count" aria-hidden="true">01 / 02</span>
+            <div class="q-dots" id="q-dots" role="group" aria-label="Messages"><button type="button" id="qd0" aria-pressed="true" aria-label="Message 1 of 2: Chief Minister"></button><button type="button" id="qd1" aria-pressed="false" aria-label="Message 2 of 2: Revenue Minister"></button></div>
+            <button class="q-pp" id="q-pp" type="button" aria-pressed="false" aria-label="Pause messages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" id="q-ppi"><path d="M9 6v12M15 6v12"/></svg></button>
+            <a class="qbtn trk" href="https://bhubharati.telangana.gov.in/homePage?lang=en"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span data-i18n="q_src">View source</span></a>
+          </div>
+        </div>
+        <details class="q-full"><summary data-i18n="q_full">Read the full message</summary><p id="q-body"></p><p class="q-orig" lang="te" id="q-orig"></p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · ABOUT (mission layout) -->
+<section class="mission" id="about" data-head="light" aria-labelledby="ab-h">
+  <div class="wrap">
+    <figure class="photo rv-img"><img src="assets/img/sunrise-paddy.jpg" alt="Sunrise over paddy fields and palm trees in rural Telangana" width="1280" height="960" loading="lazy"></figure>
+    <span class="vline" aria-hidden="true"></span>
+    <div>
+      <h2 class="sr" id="ab-h" data-i18n="ab_l">About Bhu Bharati</h2>
+      <p class="mf" id="mf" data-i18n="mf">Bhu Bharati is the Revenue Department’s land records portal for Telangana: one place to see your land details, register land, apply for mutation and follow every application.</p>
+      <p class="lead rv" data-i18n="mf_p">The portal is run by the Chief Commissioner of Land Administration, Government of Telangana, and maintained by the National Informatics Centre.</p>
+      <ul class="stats">
+        <li class="rv"><span class="trk" data-i18n="s1">Visitors</span><b>8,85,11,309</b><small data-i18n="s1n">As on 06/12/2026</small></li>
+        <li class="rv"><span class="trk" data-i18n="s2">Farmer services</span><b>05</b></li>
+        <li class="rv"><span class="trk" data-i18n="s3">Application types</span><b>16</b></li>
+      </ul>
+    </div>
+    <span class="side-l trk" aria-hidden="true"><span class="x sm"></span><span data-i18n="ab_side">About</span></span>
+  </div>
+</section>
+
+<!-- 5 · FARMER SERVICES (catalogue layout) -->
+<section class="catalog" id="services" data-head="light" aria-labelledby="cat-h">
+  <div class="wrap">
+    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="c_l">Farmer services · 5 services</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="cat-head">
+      <h2 class="disp h2 rv-h" id="cat-h" data-i18n="c_h">Farmer <em>services</em></h2>
+      <div class="cat-ctrl trk rv">
+        <button class="rnd" type="button" id="prev" aria-label="Previous service"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <span class="count" id="count" aria-live="polite">01 / 05</span>
+        <button class="rnd" type="button" id="next" aria-label="Next service"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="notice rv" role="note"><span class="i" aria-hidden="true">i</span><p data-i18n="notice">Citizens are requested to use the <strong>Aadhaar-based login (OTP authentication)</strong> for filing all new applications. The old mobile number-based login can be used only to check the status of applications already submitted and to complete pending activities such as payment, slot booking, document generation and e-KYC.</p></div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Farmer services">
+    <li class="rv"><a class="card" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" style="--c:var(--c-info)"><img src="assets/img/komireddipalle.jpg" alt="" width="1280" height="942" loading="lazy" style="object-position:40% 60%"><span class="pill trk"><i></i>01</span><div class="card-panel"><h3 data-i18n="a1">Information Services</h3><p data-i18n="a1p">Citizens can securely access land records using Aadhaar authentication. They can view ROR-1B, application status, ownership history and prohibited property status, with transparent, anytime access to land information.</p><div class="card-meta trk"><span data-i18n="open">Open service</span><span class="ar" aria-hidden="true">→</span></div></div></a></li>
+    <li class="rv"><a class="card" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" style="--c:var(--c-reg)"><img src="assets/img/mathadiguda.jpg" alt="" width="1280" height="960" loading="lazy" style="object-position:50% 75%"><span class="pill trk"><i></i>02</span><div class="card-panel"><h3 data-i18n="a2">Registration Services</h3><p data-i18n="a2p">Aadhaar-authenticated landowners (sellers) can start a registration and book slots securely, ensuring authenticity and preventing unauthorised transactions.</p><div class="card-meta trk"><span data-i18n="open">Open service</span><span class="ar" aria-hidden="true">→</span></div></div></a></li>
+    <li class="rv"><a class="card" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" style="--c:var(--c-sur)"><img src="assets/img/land-surveying.jpg" alt="" width="1280" height="720" loading="lazy" style="object-position:62% 50%"><span class="pill trk"><i></i>03</span><div class="card-panel"><h3 data-i18n="a3">Survey Services</h3><p data-i18n="a3p">Citizens can view survey details and Land Parcel Maps (LPM), including survey number, boundaries, extent and geo-referenced location, so every land parcel can be clearly identified.</p><div class="card-meta trk"><span data-i18n="open">Open service</span><span class="ar" aria-hidden="true">→</span></div></div></a></li>
+    <li class="rv"><a class="card" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" style="--c:var(--c-rev)"><img src="assets/img/arrur-paddy.jpg" alt="" width="1280" height="891" loading="lazy" style="object-position:45% 70%"><span class="pill trk"><i></i>04</span><div class="card-panel"><h3 data-i18n="a4">Revenue Services</h3><p data-i18n="a4p">Citizens can submit and track requests to correct land records, including ownership details, extent, survey information and Aadhaar linkage, so records stay accurate and up to date.</p><div class="card-meta trk"><span data-i18n="open">Open service</span><span class="ar" aria-hidden="true">→</span></div></div></a></li>
+    <li class="rv"><a class="card" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" style="--c:var(--c-app)"><img src="assets/img/palampet-3.jpg" alt="" width="1280" height="960" loading="lazy" style="object-position:40% 55%"><span class="pill trk"><i></i>05</span><div class="card-panel"><h3 data-i18n="a5">Appeal Services</h3><p data-i18n="a5p">Citizens can file appeals related to land records and track their status, ensuring transparency and timely resolution.</p><div class="card-meta trk"><span data-i18n="open">Open service</span><span class="ar" aria-hidden="true">→</span></div></div></a></li>
+  </ul>
+</section>
+
+<!-- 5 · WHAT YOU CAN DO (two paths layout) -->
+<section class="paths" id="what" data-head="light" aria-labelledby="paths-h">
+  <div class="wrap">
+    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="p_l">On the portal · two groups</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="paths-head">
+      <h2 class="disp h2 rv-h" id="paths-h" data-i18n="p_h">Apply, <em>or look it up</em></h2>
+      <p class="lead rv" data-i18n="p_p">Bhu Bharati brings land transactions and land information together. Sign in with Aadhaar to apply, or to look up the details of any land parcel.</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="stage-photo rv-img"><img src="assets/img/palampet-1.jpg" alt="A tree-lined road between paddy fields near Palampet village, Telangana" width="1920" height="1440" loading="lazy"></div>
+    <div class="wrap">
+      <div class="path-cards">
+        <article class="pcard glass-l rv">
+          <div class="top"><span class="trk"><span class="x sm" aria-hidden="true"></span><span data-i18n="g1l">01 · Apply</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-reg"/></svg></span></div>
+          <h3 data-i18n="g1">Registrations and mutations</h3>
+          <ul>
+            <li data-i18n="g1a">Registration</li>
+            <li data-i18n="g1b">Mutation</li>
+            <li data-i18n="g1c">Appeals and revision</li>
+            <li data-i18n="g1d">ROR corrections</li>
+            <li data-i18n="g1e">Conversion to non-agricultural land</li>
+            <li data-i18n="g1f">Others</li>
+          </ul>
+          <a class="lnk" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
+        </article>
+        <article class="pcard glass-l rv">
+          <div class="top"><span class="trk"><span class="x sm" aria-hidden="true"></span><span data-i18n="g2l">02 · Look up</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-info"/></svg></span></div>
+          <h3 data-i18n="g2">Information</h3>
+          <ul>
+            <li data-i18n="g2a">e-Challan</li>
+            <li data-i18n="g2b">Encumbrance (EC) details</li>
+            <li data-i18n="g2c">Prohibited lands</li>
+            <li data-i18n="g2d">Land rights details</li>
+            <li data-i18n="g2e">Market value of land</li>
+            <li data-i18n="g2f">Registered document details</li>
+          </ul>
+          <a class="lnk" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · INITIATIVES (dark photo, staggered glass cards) -->
+<section class="why" id="initiatives" data-head="dark" aria-labelledby="why-h">
+  <img class="bg" src="assets/img/hyderabad-skyline.jpg" alt="" width="1920" height="1280" loading="lazy">
+  <div class="wrap why-grid">
+    <div class="why-head">
+      <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="w_l">Initiatives</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+      <h2 class="disp rv-h" id="why-h" data-i18n="w_h">A permanent solution <em>to land problems</em></h2>
+      <p class="lead rv" data-i18n="w_p">Four initiatives of the Revenue Department under Bhu Bharati.</p>
+    </div>
+    <ol class="why-cards">
+      <li class="wcard glass-d rv"><div class="top"><img src="assets/official/bhu-bharati-logo.png" alt="" width="84" height="84"><span class="num">01</span></div><h3><span data-i18n="w1">Bhudhaar</span><small data-i18n="w1s">A unique number for every land parcel</small></h3><p data-i18n="w1p">Bhudhaar is a unique identification number given to every land parcel. It makes land registrations fast, easy and transparent, and gives farmers and landowners clear information about their parcels. Bhudhaar plays a key role in protecting land rights and solving land problems. Through it, we aim to give landowners title documents beyond doubt and to strengthen agriculture.</p></li>
+      <li class="wcard glass-d rv"><div class="top"><img src="assets/official/bhoomitra.png" alt="" width="84" height="84" style="object-fit:contain;background:none"><span class="num">02</span></div><h3><span data-i18n="w2">Bhoomitra</span><small data-i18n="w2s">AI assistant for farmers</small></h3><p data-i18n="w2p">This artificial intelligence bot helps farmers get the information they need in a simple way. It gives the right information based on the details you share.</p><a class="lnk" href="https://bhubharati.telangana.gov.in/homePage?lang=en"><span data-i18n="w2b">Open Bhoomitra on the portal</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li class="wcard glass-d rv"><div class="top"><svg width="72" height="72" aria-hidden="true" style="color:var(--pale)"><use href="#i-village"/></svg><span class="num">03</span></div><h3><span data-i18n="w3">Land administration</span><small data-i18n="w3s">Revenue services back in the village</small></h3><p data-i18n="w3p">As part of decentralising land administration, the revenue system has been brought back to the village level. Land records of farmers and rural people will be managed more closely and quickly, and Grama Palana Adhikaris (village administration officers) will support farmers as true public servants.</p></li>
+      <li class="wcard glass-d rv"><div class="top"><svg width="72" height="72" aria-hidden="true" style="color:var(--pale)"><use href="#i-shield"/></svg><span class="num">04</span></div><h3><span data-i18n="w4">Protecting government lands</span><small data-i18n="w4s">A shared responsibility</small></h3><p data-i18n="w4p">Government lands are valuable assets for our generation and for generations to come. Protecting them is the responsibility not only of the government but of the people too. As a responsible citizen, bring to our notice any encroachment on government land you find, and let us protect these lands together. Your details will be kept confidential.</p><!-- TODO: link to the department's channel for reporting encroachments --></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 · APPLICATION FLOWS (process layout) -->
+<section class="process" id="flows" data-head="dark" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="pr_l">Process flows · 16 applications</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="proc-head">
+      <h2 class="disp rv-h" id="pr-h" data-i18n="pr_h">How your application <em>moves</em></h2>
+      <div class="pick rv">
+        <label class="trk" for="flow" data-i18n="pick">Choose an application</label>
+        <div class="sel"><select id="flow"></select></div>
+      </div>
+    </div>
+    <div class="proc-grid">
+      <div class="frame rv" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <span class="frame-cap trk" id="frame-cap"></span>
+        <svg viewBox="0 0 600 570" fill="none">
+          <circle cx="300" cy="285" r="190" stroke="#8A8FA8" stroke-width="1.6" fill="rgba(255,255,255,.03)"/>
+          <circle cx="300" cy="285" r="138" stroke="#6E7390" stroke-width="1.4" stroke-dasharray="8 8"/>
+          <polyline id="flowline"/>
+          <g id="nodes"></g>
+        </svg>
+        <div class="ctr"><b id="ctr-n">01</b><span id="ctr-t"></span></div>
+      </div>
+      <div id="steps-wrap" class="rv">
+        <h3 class="sr" id="flow-title" aria-live="polite"></h3>
+        <ol class="steps" id="steps" aria-labelledby="flow-title"></ol>
+        <div class="proc-foot">
+          <p data-i18n="pr_note">Start any application after signing in with Aadhaar and OTP.</p>
+          <a class="lnk" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · IN THE NEWS (news layout) -->
+<section class="news" id="news" data-head="light" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="n_l">Testimonials &amp; gallery</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="news-head">
+      <h2 class="disp h2 rv-h" id="news-h" data-i18n="n_h">Bhu Bharati <em>in the news</em></h2>
+      <p class="lead rv" data-i18n="n_p">Press coverage from the launch of Bhu Bharati. Headlines are translated from Telugu; open a clipping to read it in full.</p>
+    </div>
+    <div class="news-grid">
+      <a class="post rv" href="assets/official/news-cm-review.png"><div class="ph"><img src="assets/official/news-cm-review.png" alt="" width="605" height="636" loading="lazy"></div><span class="trk" data-i18n="n1s">Press clipping · Hyderabad</span><h3 data-i18n="n1">Chief Minister reviews the Bhu Bharati website</h3><p data-i18n="n1p">The Chief Minister asked officials for a website that will serve for a hundred years, simple enough for every farmer to understand, with a strong firewall.</p><span class="lnk"><span data-i18n="read">Open clipping</span><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="post rv" href="assets/official/news-land-mapping.jpg"><div class="ph"><img src="assets/official/news-land-mapping.jpg" alt="" width="762" height="1195" loading="lazy"></div><span class="trk" data-i18n="n2s">Andhra Jyothi · Mahabubnagar</span><h3 data-i18n="n2">Land mapping soon, with 6,000 surveyors</h3><p data-i18n="n2p">Bhu Bharati as a role model for the country, and steps to solve land problems by 15 August, says Revenue Minister Ponguleti.</p><span class="lnk"><span data-i18n="read">Open clipping</span><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="post rv" href="assets/official/news-doorstep.jpg"><div class="ph"><img src="assets/official/news-doorstep.jpg" alt="" width="438" height="897" loading="lazy"></div><span class="trk" data-i18n="n3s">Eenadu · Narayanpet</span><h3 data-i18n="n3">Officials at the farmers’ doorstep</h3><p data-i18n="n3p">The Bhu Bharati pilot project begins: solutions for all land problems not before the courts, and the services are completely free for farmers.</p><span class="lnk"><span data-i18n="read">Open clipping</span><span class="ar" aria-hidden="true">→</span></span></a>
+      <a class="all rv" href="https://bhubharati.telangana.gov.in/homePage?lang=en"><h3 class="disp" data-i18n="n_all">Full <em>gallery</em></h3><p data-i18n="n_allp">See every clipping and photo in the Testimonials and Gallery section of the portal.</p><span class="lnk"><span data-i18n="n_go">Open the portal</span><span class="ar" aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER (blue) -->
+<footer class="site" data-head="dark">
+  <div class="wrap">
+    <p class="f-word rv-h" aria-hidden="true">Bhu <em>Bharati</em></p>
+    <div class="f-grid">
+      <div class="rv">
+        <div class="f-lock"><img src="assets/official/telangana-emblem.png" alt="Government of Telangana emblem" width="56" height="56"><img src="assets/official/bhu-bharati-logo.png" alt="Bhu Bharati logo" width="56" height="56"><img class="rising" src="assets/official/telangana-rising.png" alt="Telangana Rising logo" width="58" height="56"><b data-i18n="f_lock">Revenue Department<br>Government of Telangana</b></div>
+        <p data-i18n="ft_off">This is an unofficial redesign concept of the Bhu Bharati portal. It is not run by the Government of Telangana.</p>
+        <p data-i18n="ft_dis">Unauthorised use or reproduction of content from this website is illegal and liable for prosecution.</p>
+      </div>
+      <div class="rv">
+        <h2 class="trk" data-i18n="tb_help">Helpline</h2>
+        <a class="f-call" href="tel:+914029313999">+91 40-29313999</a>
+        <p data-i18n="hours">10 AM – 5 PM</p>
+      </div>
+      <nav class="rv" aria-labelledby="ft1"><h2 class="trk" id="ft1" data-i18n="menu">Menu</h2><ul><li><a href="#top" data-i18n="m1">Home</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_about" data-i18n="m2">About Us</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_userManuals" data-i18n="m3">User Manuals</a></li><li><a href="https://bhubharati.telangana.gov.in/Bhubharati_faq" data-i18n="m4">FAQ</a></li></ul></nav>
+      <nav class="rv" aria-labelledby="ft2"><h2 class="trk" id="ft2" data-i18n="ft_login">Login</h2><ul><li><a href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin" data-i18n="m5">Citizen Login</a></li><li><a href="https://bhubharati.telangana.gov.in/DepartmentLoginPage" data-i18n="m6">Department Login</a></li></ul></nav>
+    </div>
+    <!-- GIGW/DBIM mandatory links: not on the live site yet; pages to be supplied by the department -->
+    <nav class="f-pol" aria-label="Website policies"><a href="#">Terms of use</a><a href="#">Privacy policy</a><a href="#">Hyperlinking policy</a><a href="#">Copyright policy</a><a href="#">Accessibility statement</a><a href="#">Sitemap</a></nav>
+    <div class="f-bot">
+      <span>Copyright © <span data-i18n="ft_copy">All rights reserved with the Chief Commissioner of Land Administration,</span> <a href="https://ccla.telangana.gov.in/" style="padding:0;text-decoration:underline">Govt. of Telangana</a></span>
+      <span class="nic"><span data-i18n="ft_nic">Maintained by</span> <a href="https://www.nic.in/" style="padding:0"><img src="assets/official/nic-logo.png" alt="National Informatics Centre" width="176" height="42"></a></span>
+      <span class="maker"><span data-i18n="ft_by">Designed by</span> <img src="assets/official/happening-logo.png" alt="Happening" width="120" height="24"></span>
+      <span data-i18n="upd">Last updated: 06/12/2026</span>
+    </div>
+    <details class="credits">
+      <summary data-i18n="cred">Image credits</summary>
+      <ul>
+        <li>Government of Telangana emblem, Telangana Rising logo and portraits: <a href="https://www.telangana.gov.in/">telangana.gov.in</a></li>
+        <li>Bhu Bharati seal, Bhoomitra and news clippings: <a href="https://bhubharati.telangana.gov.in/homePage?lang=en">Bhu Bharati portal</a>, Revenue Department, Government of Telangana</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sunset_in_Paddy_fields_of_Adloor_Village_Telangana.jpg">Sunset in paddy fields of Adloor village</a>, Kavali Chandrakanth KCK, CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sunrise_over_paddy_fields_with_palm_trees_in_rural_Telangana,_India.jpg">Sunrise over paddy fields, rural Telangana</a>, Mohammad Anees Qamar, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Paddy_Fields_Of_Komireddipalle_Village_Mahabubnagar_Telangana.jpg">Paddy fields of Komireddipalle village</a>, Kavali Chandrakanth KCK, CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:View_of_Shambhu_Mathadiguda_village,_Telangana.jpg">Shambhu Mathadiguda village</a>, Varaprasad Sidam, CC BY 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Land_surveying.jpg">Land surveying</a>, Fotokannan, CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:View_of_Paddy_fields_at_Arrur_near_Mastyagiri.JPG">Paddy fields at Arrur</a>, Adityamadhav83, CC BY-SA 3.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Palampet_village_and_nearby_farmlands,_Telangana_India_-_1.jpg">Palampet village and farmlands (1, 3)</a>, Ms Sarah Welch, CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Skyline_of_Hyderabad_2.jpg">Evening sky, Hyderabad</a>, Wasiul Bahar, CC BY-SA 4.0</li>
+      </ul>
+    </details>
+  </div>
+</footer>
+
+<!-- accessibility options drawer -->
+<div class="a11y-scrim" id="a11y-scrim"></div>
+<aside class="a11y" id="a11y" role="dialog" aria-modal="true" aria-labelledby="a11y-h">
+  <div class="a11y-top"><h2 id="a11y-h">Accessibility options</h2><button class="a11y-x" id="a11y-close" type="button" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="a11y-bar"><span id="a11y-view">Grid view</span><div class="vt" role="group" aria-label="View"><button type="button" id="vt-grid" aria-pressed="true" aria-label="Grid view"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor"/></svg></button><button type="button" id="vt-list" aria-pressed="false" aria-label="List view"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+  <div class="a11y-body" id="a11y-body"></div>
+  <div class="a11y-stat" id="a11y-stat" role="status"></div>
+  <div class="a11y-foot"><button class="a11y-reset" id="a11y-reset" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span id="a11y-reset-l">Reset</span></button><a class="a11y-need" id="a11y-need" href="https://bhubharati.telangana.gov.in/Bhubharati_faq" target="_blank" rel="noopener">Need help? <span class="sr">(opens in a new tab)</span></a></div>
+</aside>
+
+<button class="totop glass-d" id="totop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script>
+/* ── messages, from the portal's banner slides (Telugu originals; English translations ours) ── */
+const MSG={
+ cm:{img:"assets/official/cm-revanth-reddy.png",
+  name:{en:"Sri A. Revanth Reddy",te:"శ్రీ ఎ. రేవంత్ రెడ్డి"},role:{en:"Hon’ble Chief Minister, Telangana",te:"గౌరవ ముఖ్యమంత్రి, తెలంగాణ"},
+  key:{en:"“I am happy to tell all farmers that Bhu Bharati will work as a permanent solution to long-standing land problems.”",
+       te:"“దీర్ఘకాల భూ సమస్యలకు శాశ్వత పరిష్కారంగా ‘భూ భారతి’ పని చేస్తుందని రైతులందరికీ తెలియజేయడానికి సంతోషిస్తున్నాను.”"},
+  body:{en:"As promised by the people’s government, a new ROR Act has been made to provide quality services in place of Dharani, which caused many problems. In line with this, we are taking every step so that, through the Bhu Bharati portal, farmers can learn their land details transparently and quickly, and receive facilities such as registrations, mutations and succession records through the Revenue Department.",
+        te:"ప్రజా ప్రభుత్వం ఇచ్చిన మాట ప్రకారం ఎన్నో సమస్యలకు కారణమైన ధరణి స్థానంలో నాణ్యమైన సేవలు అందించడానికి కొత్త ఆర్ఓఆర్ చట్టం చేసింది. ఈ విధానానికి అనుగుణంగా ‘భూ భారతి’ పోర్టల్ ద్వారా రైతులు పారదర్శకంగా, వేగవంతంగా తమ భూ వివరాలను తెలుసుకోవడంతో పాటు రిజిస్ట్రేషన్లు, మ్యుటేషన్లు, వారసత్వ నమోదు లాంటి సౌకర్యాలను రెవెన్యూ శాఖ ద్వారా పొందడానికి అన్ని చర్యలు చేపడుతున్నాం."}},
+ rm:{img:"assets/official/minister-ponguleti-official.jpg",
+  name:{en:"Sri Ponguleti Srinivas Reddy",te:"శ్రీ పొంగులేటి శ్రీనివాస రెడ్డి"},role:{en:"Hon’ble Minister for Revenue & Housing, Information & Public Relations",te:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం, సమాచార & పౌర సంబంధాల శాఖ మంత్రి"},
+  key:{en:"“There is no doubt that it gives farmers self-respect along with their land rights.”",
+       te:"“ఇది రైతన్నలకు భూ హక్కులతోపాటు ఆత్మగౌరవాన్ని కూడా కల్పిస్తుందనడంలో సందేహం లేదు.”"},
+  body:{en:"After the people’s government was formed under the leadership of Hon’ble Chief Minister Sri Revanth Reddy, we drafted the Bhu Bharati Act to bring a permanent solution to land problems in the state, and are now implementing it. We consulted many scholars, experts and farmers, and studied the problems faced on the ground in depth. The aim of this Act is to protect land rights, ensure transparency and make transactions simpler. It is a revolutionary programme in the state’s revenue history. We framed the new Bhu Bharati 2025 Act so that no one’s land rights, including those of ordinary farmers, are harmed, and so that transparency is maintained in every matter. As Revenue Minister, I feel my life is blessed to have had the opportunity to be part of this Act, made to solve land problems permanently and to serve future generations.",
+        te:"గౌరవ ముఖ్యమంత్రి శ్రీ రేవంత్ రెడ్డి గారి నాయకత్వంలో ప్రజాప్రభుత్వం ఏర్పడిన తరువాత, రాష్ట్రంలో భూ సమస్యలకు శాశ్వత పరిష్కారం చూపేలా భూ భారతి చట్టాన్ని రూపొందించి అమలు చేసుకుంటున్నాం. అనేకమంది మేధావులు, నిపుణులు, రైతులతో చర్చించి క్షేత్రస్థాయిలో ఎదురవుతున్న సమస్యలను క్షుణ్ణంగా అధ్యయనం చేశాం. భూ హక్కుల పరిరక్షణ, పారదర్శకత, లావాదేవీలను సులభతరం చేయడం ఈ చట్టం యొక్క లక్ష్యం. రాష్ట్ర రెవెన్యూ చరిత్రలోనే ఇది ఒక విప్లవాత్మక కార్యక్రమం. రాష్ట్రంలో సామాన్య రైతాంగంతో పాటు ఏ ఒక్కరికీ తమ భూహక్కులకు ఎటువంటి భంగం వాటిల్లకుండా చూసేందుకు, అన్ని విషయాలలో పారదర్శకత పాటించే విధంగా నూతన భూ-భారతి 2025 చట్టాన్ని రూపొందించాం. భూ సమస్యల శాశ్వత పరిష్కారం చూపేలా భవిష్యత్ తరాలకు ఉపయోగపడేలా రూపొందించిన ఈ భూభారతి చట్టంలో రెవెన్యూ శాఖ మంత్రిగా భాగస్వామ్యం అయ్యే అవకాశం లభించడంతో నా జన్మ ధన్యమైందని భావిస్తున్నాను."}}
+};
+
+/* ── the portal's 16 process flows ── */
+const STEP={
+ de:["Data entry by the citizen","పౌరుడు డేటా నమోదు చేయాలి","i-entry"],
+ dem:["Data entry at Meeseva","మీసేవలో డేటా నమోదు","i-entry"],
+ pay:["Payment","చెల్లింపు","i-coins"],
+ paym:["Citizen payment (mutation)","పౌరుల చెల్లింపు (మ్యుటేషన్)","i-coins"],
+ payn:["Citizen payment (NALA fee)","పౌరుల చెల్లింపు (నాలా రుసుము)","i-coins"],
+ chal:["Download the e-Challan and transaction summary","ఈ-చలాన్, లావాదేవీ సారాంశాన్ని డౌన్‌లోడ్ చేసుకోవాలి","i-down"],
+ slot:["Slot booking","స్లాట్ బుకింగ్","i-cal"],
+ fwd:["Application forwarded to the department login for further processing","తదుపరి ప్రక్రియ కోసం దరఖాస్తు శాఖ లాగిన్‌కు పంపబడుతుంది","i-go"],
+ ekycm:["eKYC at Meeseva","మీసేవలో ఈ-కేవైసీ","i-id"],
+ ekycmb:["eKYC at Meeseva or on Bhu Bharati","మీసేవ లేదా భూ భారతిలో ఈ-కేవైసీ","i-id"],
+ ekyc:["eKYC","ఈ-కేవైసీ","i-id"],
+ ekyca:["eKYC of the authorised person at Meeseva","అధీకృత వ్యక్తి మీసేవలో ఈ-కేవైసీ","i-id"],
+ appr:["Approval by the department","శాఖ ఆమోదం","i-check"],
+ vappr:["Verification and approval by the department","శాఖ ధృవీకరణ, ఆమోదం","i-check"],
+ valid:["Validation of the challan","చలాన్ ధృవీకరణ","i-check"],
+ print:["Request goes to the printing agency","అభ్యర్థన ప్రింటింగ్ ఏజెన్సీకి వెళ్తుంది","i-print"],
+ gpa:["Registration of deeds through the GPA","జీపీఏ ద్వారా దస్తావేజుల రిజిస్ట్రేషన్","i-doc"]
+};
+const FLOWS=[
+ ["Registration","రిజిస్ట్రేషన్",["de","pay","chal","slot","fwd"]],
+ ["Mutation","మ్యుటేషన్",["de","pay","chal","ekycm","fwd"]],
+ ["Succession, including assigned lands (with or without PPB)","వారసత్వం, అసైన్డ్ భూములతో సహా (పాస్‌బుక్‌తో లేదా లేకుండా)",["de","pay","chal","slot","fwd"]],
+ ["PPB: court case","పట్టాదారు పాస్‌బుక్: కోర్టు కేసు",["de","pay","chal","appr","slot","fwd"]],
+ ["Passbook data correction","పాస్‌బుక్ డేటా సవరణ",["de","pay","chal","ekycmb","fwd"]],
+ ["Grievance on inclusion in the prohibited properties list","నిషేధిత ఆస్తుల జాబితాలో చేర్పుపై ఫిర్యాదు",["de","ekycm","fwd"]],
+ ["Issue of PPB / NALA conversion: house sites","పాస్‌బుక్ జారీ / నాలా మార్పు: ఇంటి స్థలాలు",["de","pay","ekycm","fwd"]],
+ ["NRI portal","ఎన్ఆర్ఐ పోర్టల్",["de","pay","fwd"]],
+ ["Passbook related","పాస్‌బుక్ సంబంధిత",["de","pay","chal","print"]],
+ ["PPB for an institution","సంస్థ కోసం పాస్‌బుక్",["dem","ekyca","fwd"]],
+ ["Duplicate PPB","డూప్లికేట్ పాస్‌బుక్",["de","pay","chal","print"]],
+ ["Grievances on specific land matters","నిర్దిష్ట భూ విషయాలపై ఫిర్యాదులు",["de","pay","ekyc"]],
+ ["GPA / SPA / executed GPA","జీపీఏ / ఎస్‌పీఏ / అమలైన జీపీఏ",["de","appr","ekycm","gpa"]],
+ ["NALA (conversion to non-agricultural land)","నాలా (వ్యవసాయేతర భూమిగా మార్పు)",["de","pay","chal","slot","fwd"]],
+ ["NALA without passbook","పాస్‌బుక్ లేకుండా నాలా",["de","paym","vappr","payn","chal","slot","fwd"]],
+ ["Pending NALA","పెండింగ్ నాలా",["de","valid","vappr","slot","fwd"]]
+];
+
+const T={te:{
+tb_gov:"తెలంగాణ ప్రభుత్వం",tb_ror:"భూ భారతి · భూ హక్కుల రికార్డు",tb_rev:"రెవెన్యూ శాఖ",tb_help:"హెల్ప్‌లైన్",tb_city:"హైదరాబాద్",brand_s:"భూ హక్కుల రికార్డు",menu:"మెనూ",close:"మూసివేయి",hours:"ఉదయం 10 – సాయంత్రం 5",
+cit_login:"పౌర లాగిన్",dep_login:"శాఖ లాగిన్",m1:"హోమ్",m2:"మా గురించి",m3:"వినియోగదారుల మాన్యువల్స్",m4:"తరచుగా అడిగే ప్రశ్నలు",m5:"పౌర లాగిన్",m6:"శాఖ లాగిన్",m_quick:"లాగిన్",m_quickp:"కొత్త దరఖాస్తులన్నింటికీ ఆధార్ ఆధారిత లాగిన్ (ఓటీపీ ధృవీకరణ) వాడండి. రెవెన్యూ అధికారులు, బ్యాంకులు శాఖ లాగిన్ వాడతారు.",
+h1a:"మీ భూమి,",h1b:"స్పష్టంగా",h1c:"రికార్డులో.",hc_l:"భూ భారతి చట్టం, 2025",hc_r:"రెవెన్యూ శాఖ · తెలంగాణ",hc_p:"కొత్త భూ హక్కుల రికార్డు చట్టం ధరణి స్థానంలో వచ్చింది. భూ భారతి ద్వారా రైతులు తమ భూ వివరాలను పారదర్శకంగా, వేగంగా తెలుసుకుంటారు; రిజిస్ట్రేషన్లు, మ్యుటేషన్లు, వారసత్వ నమోదును రెవెన్యూ శాఖ ద్వారా పొందుతారు.",hc_b1:"రైతు సేవలు",scroll:"కిందికి",
+ann_h:"తాజా ప్రకటనలు, నవీకరణలు",ann_2:"అన్ని కొత్త దరఖాస్తులకు <strong>ఆధార్ ఆధారిత లాగిన్ (ఓటీపీ ధృవీకరణ)</strong> వాడండి. పాత మొబైల్ నంబర్ లాగిన్‌ను సమర్పించిన దరఖాస్తుల స్థితి చూడటానికి, చెల్లింపు, స్లాట్ బుకింగ్, దస్తావేజు తయారీ, ఈ-కేవైసీ వంటి పెండింగ్ పనులకు మాత్రమే వాడండి.",ann_1:"సహాయం లేదా సందేహాల కోసం మా టోల్ నంబర్ <a href=\"tel:+914029313999\">+91 40-29313999</a> (ఉదయం 10 – సాయంత్రం 5) కు సంప్రదించండి.",ann_call:"హెల్ప్‌లైన్‌కు కాల్ చేయండి",
+msg_h:"సందేశాలు",who_cm:"ముఖ్యమంత్రి",who_rm:"రెవెన్యూ శాఖ మంత్రి",s1:"సందర్శకులు",s1n:"06/12/2026 నాటికి",s2:"రైతు సేవలు",s3:"దరఖాస్తు రకాలు",
+c_l:"రైతు సేవలు · 5 సేవలు",c_h:"రైతు <em>సేవలు</em>",open:"సేవ తెరవండి",notice:"కొత్త దరఖాస్తులన్నింటినీ <strong>ఆధార్ ఆధారిత లాగిన్ (ఓటీపీ ధృవీకరణ)</strong> ద్వారా దాఖలు చేయాలని పౌరులను కోరుతున్నాం. పాత మొబైల్ నంబర్ ఆధారిత లాగిన్‌ను ఇప్పటికే సమర్పించిన దరఖాస్తుల స్థితి చూడటానికి, చెల్లింపు, స్లాట్ బుకింగ్, దస్తావేజు తయారీ, ఈ-కేవైసీ వంటి పెండింగ్ పనులు పూర్తి చేయడానికి మాత్రమే వాడవచ్చు.",
+a1:"సమాచార సేవలు",a1p:"ఆధార్ ధృవీకరణతో పౌరులు భూమి రికార్డులను సురక్షితంగా చూడవచ్చు. ROR-1B, దరఖాస్తు స్థితి, యాజమాన్య చరిత్ర, నిషేధిత ఆస్తి స్థితి ఎప్పుడైనా, పారదర్శకంగా.",a2:"రిజిస్ట్రేషన్ సేవలు",a2p:"ఆధార్ ధృవీకరించిన భూ యజమానులు (విక్రేతలు) రిజిస్ట్రేషన్ ప్రారంభించి సురక్షితంగా స్లాట్‌లు బుక్ చేయవచ్చు; ప్రామాణికత, అనధికార లావాదేవీల నివారణ.",a3:"సర్వే సేవలు",a3p:"సర్వే వివరాలు, ల్యాండ్ పార్సెల్ మ్యాప్‌లు (LPM): సర్వే నంబర్, సరిహద్దులు, విస్తీర్ణం, భౌగోళిక స్థానం; ప్రతి భూకమతాన్ని స్పష్టంగా గుర్తించవచ్చు.",a4:"రెవెన్యూ సేవలు",a4p:"యాజమాన్య వివరాలు, విస్తీర్ణం, సర్వే సమాచారం, ఆధార్ అనుసంధానం సహా భూమి రికార్డుల సవరణ అభ్యర్థనలు సమర్పించి అనుసరించండి.",a5:"అప్పీల్ సేవలు",a5p:"భూమి రికార్డులపై అప్పీళ్లు దాఖలు చేసి వాటి స్థితిని తెలుసుకోండి; పారదర్శకంగా, సకాలంలో పరిష్కారం.",
+p_l:"పోర్టల్‌లో · రెండు విభాగాలు",p_h:"దరఖాస్తు చేయండి, <em>లేదా తెలుసుకోండి</em>",p_p:"భూ లావాదేవీలు, భూ సమాచారం ఒకే చోట. దరఖాస్తు చేయడానికి లేదా ఏ భూకమతం వివరాలైనా చూడటానికి ఆధార్‌తో లాగిన్ అవ్వండి.",g1l:"01 · దరఖాస్తు",g1:"రిజిస్ట్రేషన్లు, మ్యుటేషన్లు",g1a:"రిజిస్ట్రేషన్",g1b:"మ్యుటేషన్",g1c:"అప్పీలు & రివిజన్",g1d:"ఆర్ఓఆర్ సవరణలు",g1e:"వ్యవసాయేతర భూమిగా మార్పు",g1f:"ఇతరాలు",g2l:"02 · సమాచారం",g2:"సమాచారం",g2a:"ఇ-చలాన్",g2b:"EC వివరాలు",g2c:"నిషేధిత భూములు",g2d:"భూ హక్కుల వివరాలు",g2e:"భూముల మార్కెట్ విలువ",g2f:"రిజిస్టర్డ్ దస్తావేజు వివరాలు",
+w_l:"కార్యక్రమాలు",w_h:"భూ సమస్యలకు <em>శాశ్వత పరిష్కారం</em>",w_p:"భూ భారతి కింద రెవెన్యూ శాఖ నాలుగు కార్యక్రమాలు.",
+w1:"భూధార్",w1s:"ప్రతి భూకమతానికి ప్రత్యేక సంఖ్య",w1p:"భూధార్ అనగా ప్రతీ భూకమతానికి ఇచ్చే ప్రత్యేక గుర్తింపు సంఖ్య. భూధార్ నంబర్లు భూముల రిజిస్ట్రేషన్లు వేగంగా, సులభంగా, పారదర్శకంగా జరిగేలా చూస్తాయి. రైతులు, భూయజమానులకు వారి భూకమతాలకు సంబంధించిన స్పష్టమైన సమాచారం పొందేలా చేస్తుంది. భూ హక్కుల పరిరక్షణలో మరియు భూసమస్యల పరిష్కారంలో భూధార్ కీలక పాత్ర పోషిస్తుంది. భూధార్ ద్వారా భూయజమానులకు ఎటువంటి అనుమానాలకు తావులేని హక్కు పత్రాలను ఇవ్వాలని, దాని ద్వారా వ్యవసాయ రంగాన్ని మరింత పటిష్టం చేయాలని సంకల్పించాము.",
+w2:"భూమిత్ర",w2s:"రైతుల కోసం కృత్రిమ మేధ సహాయకుడు",w2p:"రైతులు తమకు కావలసిన సమాచారాన్ని సులభమైన రీతిలో పొందడానికి ఈ కృత్రిమమేధ బాట్ సాయం చేస్తుంది. మీరిచ్చిన వివరాలతో సరియైన సమాచారం ఇవ్వడానికి ఈ బాట్ తోడ్పడుతుంది.",w2b:"పోర్టల్‌లో భూమిత్రను తెరవండి",
+w3:"భూపరిపాలన శాఖ",w3s:"గ్రామానికి తిరిగి రెవెన్యూ సేవలు",w3p:"భూపరిపాలన వికేంద్రీకరణలో భాగంగా గ్రామస్థాయిలో రెవెన్యూ వ్యవస్థను తిరిగి తీసుకురావడం జరిగింది. రైతుల, గ్రామీణ ప్రజల భూరికార్డుల నిర్వహణ మరింత కట్టుదిట్టంగా, వేగవంతంగా జరుగుతుంది. గ్రామపాలనాధికారులు నిజమైన ప్రజా సేవకులుగా రైతులకు చేయూతనందిస్తారు.",
+w4:"ప్రభుత్వ భూముల రక్షణ",w4s:"అందరి బాధ్యత",w4p:"ప్రభుత్వ భూములు మన తరానికే కాకుండా, భావి తరాలకు కూడా ఉపయోగపడే విలువైన ఆస్తులు. ఈ భూములను కాపాడడం ప్రభుత్వ బాధ్యతే కాకుండా, ప్రజల బాధ్యత కూడా. బాధ్యతగల పౌరులుగా మీరు గుర్తించిన ప్రభుత్వ భూముల ఆక్రమణను మా దృష్టికి తీసుకురండి. వాటిని సమిష్టిగా కాపాడుకుందాం. మీ వివరాలను గోప్యంగా ఉంచుతాం.",
+pr_l:"ప్రక్రియ · 16 దరఖాస్తులు",pr_h:"మీ దరఖాస్తు <em>ఎలా సాగుతుంది</em>",pick:"దరఖాస్తు ఎంచుకోండి",pr_note:"ఆధార్, ఓటీపీతో లాగిన్ అయిన తర్వాత ఏ దరఖాస్తునైనా ప్రారంభించండి.",
+n_l:"టెస్టిమోనియల్స్ & గ్యాలరీ",n_h:"వార్తల్లో <em>భూ భారతి</em>",n_p:"భూ భారతి ప్రారంభంపై పత్రికా కథనాలు. పూర్తిగా చదవడానికి క్లిప్పింగ్ తెరవండి.",n1s:"పత్రికా క్లిప్పింగ్ · హైదరాబాద్",n1:"భూ భారతి వెబ్‌సైట్‌పై ముఖ్యమంత్రి సమీక్ష",n1p:"వందేళ్ల పాటు వినియోగించుకునేలా, సామాన్య రైతులకూ అర్థమయ్యేలా, పకడ్బందీ ఫైర్‌వాల్‌తో వెబ్‌సైట్ ఉండాలని ముఖ్యమంత్రి ఆదేశించారు.",n2s:"ఆంధ్రజ్యోతి · మహబూబ్‌నగర్",n2:"త్వరలో 6 వేల మంది సర్వేయర్లతో భూముల మ్యాపింగ్",n2p:"దేశానికి రోల్ మోడల్‌గా భూభారతి; ఆగస్టు 15 నాటికి భూ సమస్యల పరిష్కారానికి చర్యలు: పొంగులేటి.",n3s:"ఈనాడు · నారాయణపేట",n3:"అన్నదాతల చెంతకే అధికారులు",n3p:"భూభారతి పైలట్ ప్రాజెక్టు ప్రారంభం: కోర్టుల్లో లేని అన్నిరకాల భూ సమస్యలకు పరిష్కారం; రైతులందరికీ ఈ సేవలు పూర్తిగా ఉచితం.",read:"క్లిప్పింగ్ తెరవండి",n_all:"పూర్తి <em>గ్యాలరీ</em>",n_allp:"పోర్టల్‌లోని టెస్టిమోనియల్స్, గ్యాలరీ విభాగంలో అన్ని క్లిప్పింగులు చూడండి.",n_go:"పోర్టల్ తెరవండి",
+ft_login:"లాగిన్",f_lock:"రెవెన్యూ శాఖ<br>తెలంగాణ ప్రభుత్వం",ft_off:"ఇది భూ భారతి పోర్టల్ అనధికారిక రీడిజైన్ నమూనా. దీనిని తెలంగాణ ప్రభుత్వం నిర్వహించదు.",concept:"అనధికారిక రీడిజైన్ నమూనా. ఇది ప్రభుత్వ వెబ్‌సైట్ కాదు.",concept_a:"అధికారిక పోర్టల్‌కు వెళ్ళండి",ft_dis:"ఈ వెబ్‌సైట్ కంటెంట్‌ను అనధికారికంగా వాడటం లేదా పునరుత్పత్తి చేయడం చట్టవిరుద్ధం, శిక్షార్హం.",ft_copy:"అన్ని హక్కులు భూ పరిపాలన ముఖ్య కమిషనర్‌వి,",ft_nic:"నిర్వహణ",ft_by:"రూపకల్పన",upd:"చివరి నవీకరణ: 06/12/2026",cred:"చిత్ర క్రెడిట్‌లు",
+brand_sub:"భూ హక్కుల రికార్డు పోర్టల్",p_cm_n:"శ్రీ ఎ. రేవంత్ రెడ్డి",p_cm_r:"గౌరవ ముఖ్యమంత్రి, తెలంగాణ",p_rm_n:"శ్రీ పొంగులేటి శ్రీనివాస రెడ్డి",p_rm_r:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం, సమాచార & పౌర సంబంధాల శాఖ మంత్రి",
+pop_text:"అక్షర పరిమాణం",skip:"ప్రధాన కంటెంట్‌కు వెళ్ళండి",pop_lang:"భాష",pop_login:"లాగిన్",cit_desc:"ఆధార్, ఓటీపీ",dep_desc:"రెవెన్యూ అధికారులు, బ్యాంకులు",
+l_cm:"గౌరవ ముఖ్యమంత్రి<br>తెలంగాణ ప్రభుత్వం",l_tr:"తెలంగాణ రైజింగ్",l_trs:"క్యూర్ · ప్యూర్ · రేర్",l_rm:"గౌరవ రెవెన్యూ, గృహ నిర్మాణం,<br>సమాచార & పౌర సంబంధాల శాఖ మంత్రి",q_lab:"భూ భారతిపై సందేశం",q_sub:"పోర్టల్‌లోని సందేశం",q_src:"మూలం చూడండి",q_full:"పూర్తి సందేశం చదవండి",
+ab_l:"భూ భారతి గురించి",ab_side:"గురించి",mf:"భూ భారతి తెలంగాణ రెవెన్యూ శాఖ భూమి రికార్డుల పోర్టల్: మీ భూమి వివరాలు చూడటానికి, భూమి రిజిస్ట్రేషన్, మ్యుటేషన్‌కు దరఖాస్తు చేయడానికి, ప్రతి దరఖాస్తును అనుసరించడానికి ఒకే చోటు.",mf_p:"ఈ పోర్టల్‌ను తెలంగాణ ప్రభుత్వ భూ పరిపాలన ముఖ్య కమిషనర్ నిర్వహిస్తారు; నేషనల్ ఇన్ఫర్మాటిక్స్ సెంటర్ సాంకేతిక నిర్వహణ చేస్తుంది."}};
+
+const $=id=>document.getElementById(id);
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='en',who='cm';
+
+/* ── language ── */
+const en={};document.querySelectorAll('[data-i18n]').forEach(e=>{en[e.dataset.i18n]??=e.innerHTML});
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.innerHTML=(l==='te'&&T.te[k])||en[k]});
+  $('lang-en').setAttribute('aria-pressed',l==='en');$('lang-te').setAttribute('aria-pressed',l==='te');
+  renderMsg(false);splitAbout();fillFlows();renderFlow();
+  if(window.__a11yReady)renderA11y();
+}
+$('lang-en').onclick=()=>setLang('en');$('lang-te').onclick=()=>setLang('te');
+
+/* ── text size ── */
+let fs=16;const setFs=v=>{fs=Math.min(22,Math.max(14,v));document.documentElement.style.setProperty('--fs',fs+'px');if(typeof onFs==='function'&&window.__a11yReady)onFs()};
+$('fs-inc').onclick=()=>setFs(fs+2);$('fs-dec').onclick=()=>setFs(fs-2);$('fs-rst').onclick=()=>setFs(16);
+
+/* ── header: transparent over the hero, white after ── */
+const hdr=$('hdr'),hero=document.querySelector('.hero');
+function headTheme(){
+  hdr.classList.toggle('solid',hero.getBoundingClientRect().bottom-hdr.offsetHeight<=0);
+  $('totop').classList.toggle('show',scrollY>innerHeight*.8);
+}
+
+/* ── header panels: text size, accessibility, language, sign in ── */
+const pops=[...document.querySelectorAll('.hw>button')];
+const panelOf=b=>$(b.getAttribute('aria-controls'));
+function closePops(except){pops.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');panelOf(b).classList.remove('open')}})}
+pops.forEach(b=>{
+  b.onclick=()=>{const open=b.getAttribute('aria-expanded')!=='true';closePops(b);b.setAttribute('aria-expanded',open);panelOf(b).classList.toggle('open',open)};
+  b.parentElement.addEventListener('focusout',e=>{if(!b.parentElement.contains(e.relatedTarget)){b.setAttribute('aria-expanded','false');panelOf(b).classList.remove('open')}});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.hw'))closePops()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=pops.find(b=>b.getAttribute('aria-expanded')==='true');if(o){closePops();o.focus()}});
+const mq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── menu dialog ── */
+const menu=$('menu'),mOpen=$('menu-open'),mClose=$('menu-close');
+function openMenu(){closePops();menu.classList.add('open');document.body.classList.add('lock');mOpen.setAttribute('aria-expanded','true');setTimeout(()=>mClose.focus(),60)}
+function closeMenu(ret=true){menu.classList.remove('open');document.body.classList.remove('lock');mOpen.setAttribute('aria-expanded','false');if(ret)mOpen.focus()}
+mOpen.onclick=openMenu;mClose.onclick=()=>closeMenu();
+menu.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))closeMenu(false)});
+document.addEventListener('keydown',e=>{
+  if(!menu.classList.contains('open'))return;
+  if(e.key==='Escape'){closeMenu();return}
+  if(e.key==='Tab'){const f=[...menu.querySelectorAll('a[href],button')],first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+
+/* ── about statement: words darken as it scrolls through ── */
+const mf=$('mf');
+function splitWords(t){
+  const sr=document.createElement('span'),vis=document.createElement('span');
+  sr.className='sr';sr.textContent=t;vis.setAttribute('aria-hidden','true');
+  t.split(/(\s+)/).forEach(w=>{if(!w)return;if(/\s/.test(w))vis.append(w);else{const s=document.createElement('span');s.className='w';s.textContent=w;vis.append(s)}});
+  mf.replaceChildren(sr,vis);
+}
+function splitAbout(){splitWords(mf.textContent);paint()}
+function paint(){
+  const ws=mf.querySelectorAll('.w');if(!ws.length)return;
+  const r=mf.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.4)));
+  const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+}
+
+/* ── messages (quote): Chief Minister, Revenue Minister ── */
+const WHO=['cm','rm'];let qi=0;
+function renderMsg(anim=true){
+  const m=MSG[WHO[qi]],boxes=[$('q-swap'),$('q-who')];
+  const put=()=>{
+    $('q-img').src=m.img;$('q-name').textContent=m.name[lang];$('q-role').textContent=m.role[lang];
+    $('q-text').textContent=m.key[lang].replace(/[“”]/g,'');$('q-text').lang=lang;
+    $('q-body').textContent=m.body[lang];$('q-body').lang=lang;
+    $('q-orig').textContent=m.key.te.replace(/[“”]/g,'')+' '+m.body.te;
+    $('q-count').textContent='0'+(qi+1)+' / 0'+WHO.length;
+  };
+  if(!anim||reduce){put();return}
+  boxes.forEach(b=>b.classList.add('out'));setTimeout(()=>{put();boxes.forEach(b=>b.classList.remove('out'))},450);
+}
+/* messages advance by themselves when the progress bar fills; hover, focus, an open full message or the pause button hold it */
+const qSec=$('message'),qf={h:0,f:0,p:0,d:0};
+const qHold=()=>qSec.classList.toggle('q-hold',!!(qf.h||qf.f||qf.p||qf.d));
+function qSync(){[0,1].forEach(i=>$('qd'+i).setAttribute('aria-pressed',i===qi))}
+const _rm=renderMsg;renderMsg=function(a){_rm(a);qSync()};
+$('q-dots').addEventListener('animationend',e=>{if(e.animationName==='qfill'){qi=(qi+1)%WHO.length;renderMsg()}});
+[0,1].forEach(i=>$('qd'+i).onclick=()=>{if(qi!==i){qi=i;renderMsg()}});
+qSec.addEventListener('mouseenter',()=>{qf.h=1;qHold()});qSec.addEventListener('mouseleave',()=>{qf.h=0;qHold()});
+qSec.addEventListener('focusin',()=>{qf.f=1;qHold()});qSec.addEventListener('focusout',e=>{if(!qSec.contains(e.relatedTarget)){qf.f=0;qHold()}});
+document.querySelector('.q-full').addEventListener('toggle',e=>{qf.d=e.target.open?1:0;qHold()});
+function qPP(){const p=!!qf.p;$('q-pp').setAttribute('aria-pressed',p);$('q-pp').setAttribute('aria-label',lang==='te'?(p?'సందేశాలను కొనసాగించండి':'సందేశాలను ఆపండి'):(p?'Play messages':'Pause messages'));$('q-ppi').innerHTML=p?'<path d="M8 5v14l11-7z" fill="currentColor"/>':'<path d="M9 6v12M15 6v12"/>'}
+$('q-pp').onclick=()=>{qf.p=qf.p?0:1;qHold();qPP()};
+const _sl2=setLang;setLang=function(l){_sl2(l);qPP()};
+
+/* ── process flows: steps list + nodes placed round the land parcel ── */
+const sel=$('flow'),stepsEl=$('steps'),nodesG=$('nodes'),line=$('flowline'),NS='http://www.w3.org/2000/svg';
+const CX=300,CY=285,CR=190;
+function angleAt(t){return -Math.PI/2+t*2*Math.PI} // t in [0,1): clockwise from the top
+function pointAt(t){const a=angleAt(t);return [CX+CR*Math.cos(a),CY+CR*Math.sin(a)]}
+function fillFlows(){
+  const v=sel.value||'0';sel.innerHTML='';
+  FLOWS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(lang==='te'?f[1]:f[0])+' · '+f[2].length+(lang==='te'?' దశలు':' steps');sel.append(o)});
+  sel.value=v;
+}
+let timers=[];
+function setOn(i){
+  [...stepsEl.children].forEach((li,j)=>li.classList.toggle('on',j===i));
+  [...nodesG.children].forEach((n,j)=>n.classList.toggle('on',j===i));
+  const t=stepsEl.children[i];
+  if(t){$('ctr-n').textContent='0'+(i+1);$('ctr-t').textContent=t.querySelector('.t').textContent}
+}
+function renderFlow(){
+  timers.forEach(clearTimeout);timers=[];
+  const f=FLOWS[+sel.value],ids=f[2],n=ids.length,name=lang==='te'?f[1]:f[0];
+  $('flow-title').textContent=name;$('frame-cap').textContent=name;
+  stepsEl.classList.remove('show');stepsEl.innerHTML='';nodesG.innerHTML='';
+  const pts=ids.map((_,i)=>pointAt(i/n));
+  line.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+  ids.forEach((id,i)=>{
+    const [tEn,tTe,ic]=STEP[id];
+    const li=document.createElement('li');li.style.setProperty('--d',(i*.1)+'s');
+    li.innerHTML=`<span class="n">0${i+1}</span><svg class="ic" width="64" height="64" aria-hidden="true"><use href="#${ic}"/></svg><span class="t"></span>`;
+    li.querySelector('.t').textContent=lang==='te'?tTe:tEn;
+    li.onmouseenter=()=>setOn(i);
+    stepsEl.append(li);
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','node');g.setAttribute('transform',`translate(${pts[i][0]} ${pts[i][1]})`);
+    const ang=angleAt(i/n),lx=Math.cos(ang)*48,ly=Math.sin(ang)*48;
+    g.innerHTML=`<circle class="rg" r="24"/><circle class="dt" r="7"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">0${i+1}</text>`;
+    nodesG.append(g);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>stepsEl.classList.add('show')));
+  setOn(0);
+}
+function playFlow(){ // one gentle pass through the steps when the section first appears
+  if(reduce)return;const n=stepsEl.children.length;
+  for(let i=0;i<n;i++)timers.push(setTimeout(()=>setOn(i),900+i*700));
+  timers.push(setTimeout(()=>setOn(0),900+n*700+600));
+}
+sel.onchange=renderFlow;
+
+/* ── slow reveal: elements entering together are staggered ── */
+const io=new IntersectionObserver(es=>{
+  es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left)
+    .forEach((e,i)=>{e.target.style.setProperty('--d',Math.min(i*.14,.7)+'s');e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='steps-wrap')playFlow()});
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.rv-h,.rv-img,.rule').forEach(el=>io.observe(el));
+
+let raf=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;headTheme();paint()})},{passive:true});
+addEventListener('resize',()=>{headTheme();paint()});
+$('totop').onclick=()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('main').focus({preventScroll:true})};
+
+/* ── services rail ── */
+const rail=$('rail'),items=[...rail.children];
+const step=()=>items[0].getBoundingClientRect().width+24;
+const count=()=>{const i=Math.min(items.length-1,Math.round(rail.scrollLeft/step()));$('count').textContent=String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')};
+$('prev').onclick=()=>rail.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+$('next').onclick=()=>rail.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+rail.addEventListener('scroll',count,{passive:true});
+
+/* ── accessibility options (drawer) ── */
+const AK='bb-a11y';
+const ADEF={text:0,lh:0,ts:0,links:0,dys:0,mag:0,mono:0,hsat:0,lsat:0,dark:0,inv:0,sr:0,voice:0,noimg:0,guide:0,focus:0,cur:0,still:0};
+let ast={...ADEF};
+try{Object.assign(ast,JSON.parse(localStorage.getItem(AK)||'{}'))}catch(e){}
+ast.voice=0; // never start the microphone without a click
+const COLOUR=['mono','hsat','lsat','dark','inv'],LEVELS={text:3,lh:3,ts:3};
+const SECS=[{id:'colour',k:'colour',items:COLOUR},{id:'content',k:'content',items:['text','lh','ts','links','dys','mag']},{id:'orient',k:'orient',items:['sr','voice','noimg','guide','focus','cur','still']}];
+const PROFILES={low:{text:3,lh:1,ts:1,links:1,cur:1},dys:{dys:1,lh:2,ts:1,guide:1},motion:{still:1,lsat:1},focus:{focus:1,still:1,lh:1},sr:{sr:1,still:1,links:1}};
+const ICON={
+ mono:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/><circle cx="10" cy="14" r=".8" fill="currentColor"/>',
+ hsat:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z" fill="currentColor"/>',
+ lsat:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/><path d="M12 3v16" />',
+ dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ inv:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 20 20 4v16z" fill="currentColor"/>',
+ text:'<path d="M3 19 8.5 6 14 19M5.2 14h6.6"/><path d="M18 4v6M15 7h6"/>',
+ lh:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 5v14M2 7l2-2 2 2M2 17l2 2 2-2"/>',
+ ts:'<path d="M7 16 12 4l5 12M8.8 12h6.4"/><path d="M3 20h18M3 20l2.5-2M3 20l2.5 2M21 20l-2.5-2M21 20l-2.5 2"/>',
+ links:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ dys:'<text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none">Df</text>',
+ mag:'<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5M11 8v6M8 11h6"/>',
+ sr:'<path d="M4 10v4M8 6v12M12 8.5v7M16 4v16M20 10v4"/>',
+ voice:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M17 7c1.5 1.5 1.5 4 0 5.5M20 5c3 3 3 7 0 10"/>',
+ noimg:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m3 3 18 18M9 14l2-3 2 3"/>',
+ guide:'<path d="M7 14 12 4l5 10M9.2 10h5.6"/><path d="M4 19h16"/>',
+ focus:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+ cur:'<path d="M6 3l12 8-5 1 3 6-3 1.5-3-6L6 17z"/>',
+ still:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+ person:'<circle cx="12" cy="5" r="2"/><path d="M4 8l8 2 8-2M12 10v5M12 15l-4 6M12 15l4 6"/>',
+ reset:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',
+ chev:'<path d="m6 15 6-6 6 6"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor"/>',
+ list:'<path d="M4 7h16M4 12h16M4 17h16"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>'
+};
+const svg=(k,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const AD={en:{
+ title:'Accessibility options',grid:'Grid view',list:'List view',close:'Close',profile:'Accessibility profile',profile_hint:'Choose a ready-made set of options. Select it again to switch it off.',
+ p_low:'Low vision',p_dys:'Dyslexia',p_motion:'Motion safe',p_focus:'Focus and attention',p_sr:'Screen reader user',
+ colour:'Colour adjustment',content:'Content adjustment',orient:'Orientation adjustment',
+ mono:'Monochrome',hsat:'High saturation',lsat:'Low saturation',dark:'Dark mode',inv:'Invert colours',
+ text:'Bigger text',lh:'Line height',ts:'Text spacing',links:'Highlight links',dys:'Dyslexia friendly',mag:'Text magnifier',
+ sr:'Screen reader',voice:'Voice commands',noimg:'Hide images',guide:'Reading guide',focus:'Focus mode',cur:'Large cursor',still:'Pause animation',
+ reset:'Reset',help:'Need help?',lvl:'level',of:'of',
+ m_reset:'All options have been reset.',m_voice_no:'Voice commands are not supported in this browser.',m_voice_on:'Listening. Say: scroll down, scroll up, top, bottom, menu, close or stop.',m_voice_err:'The microphone is not available. Check your browser permission.',m_sr:'Screen reader on. Hover over or focus any text to hear it.',m_sr_no:'Speech is not supported in this browser.',m_dys:'Dyslexia friendly adds wider spacing and left aligned text. The page keeps its Noto Sans font.'},
+te:{
+ title:'ప్రాప్యత ఎంపికలు',grid:'గ్రిడ్ వీక్షణ',list:'జాబితా వీక్షణ',close:'మూసివేయి',profile:'ప్రాప్యత ప్రొఫైల్',profile_hint:'సిద్ధంగా ఉన్న ఎంపికల సమితిని ఎంచుకోండి. ఆపడానికి మళ్లీ ఎంచుకోండి.',
+ p_low:'తక్కువ దృష్టి',p_dys:'డిస్లెక్సియా',p_motion:'కదలిక సురక్షితం',p_focus:'ఏకాగ్రత',p_sr:'స్క్రీన్ రీడర్ వినియోగదారు',
+ colour:'రంగు సర్దుబాటు',content:'కంటెంట్ సర్దుబాటు',orient:'ఓరియంటేషన్ సర్దుబాటు',
+ mono:'ఏకవర్ణం',hsat:'అధిక సంతృప్తత',lsat:'తక్కువ సంతృప్తత',dark:'డార్క్ మోడ్',inv:'రంగులు తిప్పండి',
+ text:'పెద్ద అక్షరాలు',lh:'పంక్తి ఎత్తు',ts:'అక్షరాల మధ్య దూరం',links:'లింకులు హైలైట్',dys:'డిస్లెక్సియా అనుకూలం',mag:'టెక్స్ట్ మాగ్నిఫైయర్',
+ sr:'స్క్రీన్ రీడర్',voice:'వాయిస్ కమాండ్స్',noimg:'చిత్రాలు దాచు',guide:'రీడింగ్ గైడ్',focus:'ఫోకస్ మోడ్',cur:'పెద్ద కర్సర్',still:'యానిమేషన్ ఆపు',
+ reset:'రీసెట్',help:'సహాయం కావాలా?',lvl:'స్థాయి',of:'/',
+ m_reset:'అన్ని ఎంపికలు రీసెట్ అయ్యాయి.',m_voice_no:'ఈ బ్రౌజర్‌లో వాయిస్ కమాండ్స్ పనిచేయవు.',m_voice_on:'వింటున్నాను. scroll down, scroll up, top, bottom, menu, close లేదా stop అనండి.',m_voice_err:'మైక్రోఫోన్ అందుబాటులో లేదు. బ్రౌజర్ అనుమతిని తనిఖీ చేయండి.',m_sr:'స్క్రీన్ రీడర్ ఆన్. వినడానికి ఏదైనా టెక్స్ట్ మీద ఉంచండి.',m_sr_no:'ఈ బ్రౌజర్‌లో స్పీచ్ పనిచేయదు.',m_dys:'డిస్లెక్సియా అనుకూలం విస్తృత అంతరం, ఎడమ అమరిక జోడిస్తుంది. పేజీ Noto Sans ఫాంట్‌నే ఉంచుతుంది.'}};
+const at=k=>(AD[lang]&&AD[lang][k])||AD.en[k];
+const aopen={profile:false,colour:true,content:true,orient:true};
+let aview='grid',a11yMsg='';
+const abody=$('a11y-body');
+
+function renderA11y(focusKey){
+  const top=abody.scrollTop;
+  const pfActive=n=>Object.entries(PROFILES[n]).every(([k,v])=>ast[k]===v);
+  let h=`<section class="asec"><button type="button" class="asec-t" aria-expanded="${aopen.profile}" data-sec="profile"><span class="lbl"><span class="pic">${svg('person',24)}</span>${at('profile')}</span><span class="chev">${svg('chev',22)}</span></button><div class="asec-b pf" ${aopen.profile?'':'hidden'}><p class="asec-note">${at('profile_hint')}</p>${Object.keys(PROFILES).map(n=>`<button type="button" class="ai pfi" data-pf="${n}" aria-pressed="${pfActive(n)}">${svg(n==='sr'?'sr':n==='focus'?'focus':n==='motion'?'still':n==='dys'?'dys':'mag',24)}<span>${at('p_'+n)}</span></button>`).join('')}</div></section>`;
+  SECS.forEach(s=>{
+    h+=`<section class="asec"><button type="button" class="asec-t" aria-expanded="${aopen[s.id]}" data-sec="${s.id}"><span class="lbl">${at(s.k)}</span><span class="chev">${svg('chev',22)}</span></button><div class="asec-b" ${aopen[s.id]?'':'hidden'}>`;
+    s.items.forEach(k=>{
+      const lv=LEVELS[k],on=lv?ast[k]>0:!!ast[k],dis=(k==='voice'&&!SR_API);
+      h+=`<button type="button" class="ai" data-k="${k}" aria-pressed="${on}" ${dis?'aria-disabled="true"':''}>${svg(k,26)}<span>${at(k)}${lv&&ast[k]?`<span class="sr"> ${at('lvl')} ${ast[k]} ${at('of')} ${lv}</span>`:''}</span>${lv?`<span class="dashes" aria-hidden="true">${[1,2,3].map(i=>`<i class="${ast[k]>=i?'on':''}"></i>`).join('')}</span>`:''}</button>`;
+    });
+    h+='</div></section>';
+  });
+  abody.innerHTML=h;abody.scrollTop=top;
+  $('a11y-h').textContent=at('title');$('a11y-close').setAttribute('aria-label',at('close'));
+  $('vt-grid').setAttribute('aria-label',at('grid'));$('vt-list').setAttribute('aria-label',at('list'));
+  $('a11y-view').textContent=at(aview==='grid'?'grid':'list');
+  $('a11y-reset-l').textContent=at('reset');$('a11y-need').firstChild.textContent=at('help')+' ';
+  $('a11y-stat').textContent=a11yMsg;
+  if(focusKey){const b=abody.querySelector(`[data-k="${focusKey}"],[data-pf="${focusKey}"],[data-sec="${focusKey}"]`);if(b)b.focus({preventScroll:true})}
+}
+function saveA11y(){try{localStorage.setItem(AK,JSON.stringify(ast))}catch(e){}}
+
+/* ── apply every option to the page ── */
+function applyA11y(){
+  const r=document.documentElement;
+  fs=16+2*ast.text;r.style.setProperty('--fs',fs+'px');
+  r.dataset.lh=ast.lh;r.dataset.ts=ast.ts;
+  const f=[];
+  if(ast.mono)f.push('grayscale(1)');if(ast.hsat)f.push('saturate(2)');if(ast.lsat)f.push('saturate(.45)');
+  if(ast.dark)f.push('invert(1)','hue-rotate(180deg)');if(ast.inv)f.push('invert(1)');
+  r.style.filter=f.join(' ');
+  r.classList.toggle('a-dark',!!ast.dark);r.classList.toggle('a-inv',!!ast.inv);
+  r.classList.toggle('a-links',!!ast.links);r.classList.toggle('a-dys',!!ast.dys);
+  r.classList.toggle('a-noimg',!!ast.noimg);r.classList.toggle('a-cur',!!ast.cur);
+  r.classList.toggle('still',!!ast.still);
+  reduce=!!ast.still||mq;if(reduce){timers.forEach(clearTimeout);timers=[]}
+  setMag(!!ast.mag);setSR(!!ast.sr);setGuide(!!ast.guide);setFocusMode(!!ast.focus);setVoice(!!ast.voice);
+  $('a11y-open').classList.toggle('on',Object.values(ast).some(v=>v));
+}
+function commitA11y(key){saveA11y();applyA11y();renderA11y(key)}
+function setOpt(k){
+  if(LEVELS[k])ast[k]=(ast[k]+1)%(LEVELS[k]+1);
+  else if(COLOUR.includes(k)){const was=ast[k];COLOUR.forEach(c=>ast[c]=0);ast[k]=was?0:1}
+  else ast[k]=ast[k]?0:1;
+  if(k==='dys'&&ast.dys)a11yMsg=at('m_dys');else if(k!=='voice'&&k!=='sr')a11yMsg='';
+  commitA11y(k);
+  if(k==='sr'&&ast.sr){a11yMsg=SPEECH?at('m_sr'):at('m_sr_no');renderA11y(k);speak(at('m_sr'))}
+}
+function onFs(){ast.text=Math.max(0,Math.min(3,Math.round((fs-16)/2)));saveA11y();$('a11y-open').classList.toggle('on',Object.values(ast).some(v=>v));renderA11y()}
+
+abody.addEventListener('click',e=>{
+  const sec=e.target.closest('[data-sec]');if(sec){const id=sec.dataset.sec;aopen[id]=!aopen[id];renderA11y(id);return}
+  const pf=e.target.closest('[data-pf]');if(pf){const p=PROFILES[pf.dataset.pf],on=Object.entries(p).every(([k,v])=>ast[k]===v);ast={...ADEF,...(on?{}:p)};a11yMsg='';commitA11y(pf.dataset.pf);return}
+  const it=e.target.closest('[data-k]');if(it){if(it.getAttribute('aria-disabled')==='true'){a11yMsg=at('m_voice_no');renderA11y(it.dataset.k);return}setOpt(it.dataset.k)}
+});
+$('vt-grid').onclick=()=>{aview='grid';$('a11y').classList.remove('list');$('vt-grid').setAttribute('aria-pressed','true');$('vt-list').setAttribute('aria-pressed','false');renderA11y()};
+$('vt-list').onclick=()=>{aview='list';$('a11y').classList.add('list');$('vt-list').setAttribute('aria-pressed','true');$('vt-grid').setAttribute('aria-pressed','false');renderA11y()};
+$('a11y-reset').onclick=()=>{ast={...ADEF};a11yMsg=at('m_reset');if(SPEECH)speechSynthesis.cancel();commitA11y();$('a11y-reset').focus()};
+
+/* ── open / close: dialog with focus trap [UX4G-F-A11Y modals] ── */
+const dr=$('a11y'),scr=$('a11y-scrim'),aBtn=$('a11y-open');
+function openA11y(){closePops();dr.classList.add('open');scr.classList.add('open');document.body.classList.add('lock');aBtn.setAttribute('aria-expanded','true');setTimeout(()=>$('a11y-close').focus(),60)}
+function closeA11y(ret=true){dr.classList.remove('open');scr.classList.remove('open');document.body.classList.remove('lock');aBtn.setAttribute('aria-expanded','false');if(ret)aBtn.focus()}
+aBtn.onclick=openA11y;$('a11y-close').onclick=()=>closeA11y();scr.onclick=()=>closeA11y();
+document.addEventListener('keydown',e=>{
+  if(!dr.classList.contains('open'))return;
+  if(e.key==='Escape'){closeA11y();return}
+  if(e.key==='Tab'){const f=[...dr.querySelectorAll('button:not([hidden]),a[href]')].filter(x=>x.offsetParent!==null||x===document.activeElement),first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+if(location.hash==='#accessibility')setTimeout(openA11y,300);
+
+/* ── text magnifier ── */
+const mag=document.createElement('div');mag.id='mag';mag.setAttribute('aria-hidden','true');document.body.append(mag);
+const MAGSEL='p,li,h1,h2,h3,h4,a,button,summary,label,span,b,small,blockquote,td,dd,dt,figcaption,em';
+function magShow(el,x,y){
+  const s=el&&(el.getAttribute('aria-label')||el.innerText||'').trim().replace(/\s+/g,' ');
+  if(!s||el.closest('#mag')){mag.style.display='none';return}
+  mag.textContent=s.length>240?s.slice(0,240)+'…':s;mag.style.display='block';
+  const w=mag.offsetWidth,h=mag.offsetHeight;
+  mag.style.left=Math.max(8,Math.min(x+18,innerWidth-w-8))+'px';mag.style.top=Math.max(8,Math.min(y+22,innerHeight-h-8))+'px';
+}
+const magMove=e=>magShow(e.target.closest(MAGSEL),e.clientX,e.clientY);
+const magLeave=()=>{mag.style.display='none'};
+const magFocus=e=>{const r=e.target.getBoundingClientRect();magShow(e.target.closest(MAGSEL),r.left,r.bottom)};
+function setMag(on){const m=on?'addEventListener':'removeEventListener';document[m]('mousemove',magMove);document[m]('mouseleave',magLeave);document[m]('focusin',magFocus);if(!on)magLeave()}
+
+/* ── screen reader (browser speech) ── */
+const SPEECH='speechSynthesis' in window;
+function speak(s){if(!SPEECH||!s)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=lang==='te'?'te-IN':'en-IN';speechSynthesis.speak(u)}
+const SRSEL='img,h1,h2,h3,h4,p,li,a,button,label,summary,blockquote,figcaption,td,dd,dt,span,b,small,select,input';
+function srText(el){const t=el.closest(SRSEL);if(!t)return'';const v=t.tagName==='IMG'?t.alt:(t.getAttribute('aria-label')||t.innerText||'');return v.trim().replace(/\s+/g,' ').slice(0,300)}
+let srT=0,srLast='';
+const srOver=e=>{clearTimeout(srT);srT=setTimeout(()=>{const t=srText(e.target);if(t&&t!==srLast){srLast=t;speak(t)}},320)};
+const srFocus=e=>{const t=srText(e.target);if(t){srLast=t;speak(t)}};
+function setSR(on){const m=on?'addEventListener':'removeEventListener';document[m]('mouseover',srOver);document[m]('focusin',srFocus);if(!on&&SPEECH)speechSynthesis.cancel()}
+
+/* ── reading guide and focus mode ── */
+const rg=document.createElement('div');rg.id='rg';rg.setAttribute('aria-hidden','true');document.body.append(rg);
+const fm=document.createElement('div');fm.id='fm';fm.setAttribute('aria-hidden','true');document.body.append(fm);
+const rgMove=e=>{rg.style.display='block';rg.style.top=(e.clientY-38)+'px'};
+const rgFocus=e=>{const r=e.target.getBoundingClientRect();rg.style.display='block';rg.style.top=(r.top+r.height/2-38)+'px'};
+function setGuide(on){const m=on?'addEventListener':'removeEventListener';document[m]('mousemove',rgMove);document[m]('focusin',rgFocus);if(!on)rg.style.display='none'}
+const FMSEL='p,li,h1,h2,h3,h4,blockquote,a,button,summary,label,input,select,figure,.card,.leader,.pcard,.wcard,.post,.q-who';
+function fmBox(el){if(!el||el.closest('#a11y')){fm.style.display='none';return}const r=el.getBoundingClientRect();if(r.width<4||r.height<4){fm.style.display='none';return}
+  Object.assign(fm.style,{display:'block',left:(r.left-8)+'px',top:(r.top-8)+'px',width:(r.width+16)+'px',height:(r.height+16)+'px'})}
+const fmMove=e=>fmBox(e.target.closest(FMSEL));
+const fmFocus=e=>fmBox(e.target.closest(FMSEL)||e.target);
+const fmHide=()=>{fm.style.display='none'};
+function setFocusMode(on){const m=on?'addEventListener':'removeEventListener';document[m]('mousemove',fmMove);document[m]('focusin',fmFocus);document[m]('scroll',fmHide,true);if(!on)fmHide()}
+
+/* ── voice commands (browser speech recognition, English) ── */
+const SRAPI=window.SpeechRecognition||window.webkitSpeechRecognition,SR_API=!!SRAPI;
+let rec=null,recOn=false;
+function runCmd(c){
+  c=c.toLowerCase();
+  if(/scroll down|down/.test(c))scrollBy({top:innerHeight*.8,behavior:reduce?'auto':'smooth'});
+  else if(/scroll up|up/.test(c))scrollBy({top:-innerHeight*.8,behavior:reduce?'auto':'smooth'});
+  else if(/top|home/.test(c))scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  else if(/bottom|end/.test(c))scrollTo({top:document.body.scrollHeight,behavior:reduce?'auto':'smooth'});
+  else if(/menu/.test(c))openMenu();
+  else if(/close/.test(c)){if(menu.classList.contains('open'))closeMenu();else if(dr.classList.contains('open'))closeA11y()}
+  else if(/stop|off/.test(c)){ast.voice=0;commitA11y('voice')}
+}
+function setVoice(on){
+  if(on&&!SR_API){ast.voice=0;a11yMsg=at('m_voice_no');return}
+  if(on===recOn)return;recOn=on;
+  if(!on){if(rec){rec.onend=null;try{rec.stop()}catch(e){}}rec=null;return}
+  rec=new SRAPI();rec.lang='en-IN';rec.continuous=true;rec.interimResults=false;
+  rec.onresult=ev=>{const r=ev.results[ev.results.length-1];if(r.isFinal)runCmd(r[0].transcript)};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ast.voice=0;recOn=false;a11yMsg=at('m_voice_err');saveA11y();applyA11y();renderA11y()}};
+  rec.onend=()=>{if(recOn)try{rec.start()}catch(e){}};
+  try{rec.start();a11yMsg=at('m_voice_on')}catch(e){}
+}
+
+/* ── announcements marquee: pausable, also on hover or focus [GIGW-A25] ── */
+const mqEl=$('mq'),mqB=$('mq-b');
+function mqLabel(){const p=mqEl.classList.contains('paused');mqB.setAttribute('aria-pressed',p);mqB.setAttribute('aria-label',lang==='te'?(p?'ప్రకటనలను కొనసాగించండి':'ప్రకటనలను ఆపండి'):(p?'Play announcements':'Pause announcements'));$('mq-i').innerHTML=p?'<path d="M8 5v14l11-7z" fill="currentColor"/>':'<path d="M9 6v12M15 6v12"/>'}
+mqB.onclick=()=>{mqEl.classList.toggle('paused');mqLabel()};
+const _sl=setLang;setLang=function(l){_sl(l);mqLabel()};
+/* ── init ── */
+renderMsg(false);splitAbout();fillFlows();renderFlow();headTheme();applyA11y();renderA11y();window.__a11yReady=true;
+</script>
+</body>
+</html>
