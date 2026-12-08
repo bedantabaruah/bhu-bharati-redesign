@@ -51,11 +51,6 @@ html[lang="te"] .trk{letter-spacing:.02em;text-transform:none;font-size:.8125rem
 [data-head="dark"] .lead{color:#B9C0D8}
 
 /* cross marker + rule row */
-.x{display:inline-block;width:12px;height:12px;position:relative;color:var(--sky-ink);flex:none}
-.x::before,.x::after{content:"";position:absolute;left:50%;top:-1px;width:1.5px;height:14px;background:currentColor;transform:rotate(45deg)}
-.x::after{transform:rotate(-45deg)}
-.x.sm{width:8px;height:8px}.x.sm::before,.x.sm::after{height:9px}
-[data-head="dark"] .x{color:var(--sky)}
 .rule{display:flex;align-items:center;gap:22px;color:var(--slate);margin-bottom:clamp(40px,5vw,72px)}
 .rule::before{content:"";width:clamp(40px,7vw,114px);height:1px;background:#B4BACB}
 .rule i{flex:1;height:1px;background:#B4BACB}
@@ -735,14 +730,14 @@ html.still .mf .w{color:var(--navy)}
         <li class="rv"><span class="trk" data-i18n="s3">Application types</span><b>16</b></li>
       </ul>
     </div>
-    <span class="side-l trk" aria-hidden="true"><span class="x sm"></span><span data-i18n="ab_side">About</span></span>
+    <span class="side-l trk" aria-hidden="true"><span data-i18n="ab_side">About</span></span>
   </div>
 </section>
 
 <!-- 5 · FARMER SERVICES (catalogue layout) -->
 <section class="catalog" id="services" data-head="light" aria-labelledby="cat-h">
   <div class="wrap">
-    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="c_l">Farmer services · 5 services</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="rule trk"><span data-i18n="c_l">Farmer services · 5 services</span><i></i></div>
     <div class="cat-head">
       <h2 class="disp h2 rv-h" id="cat-h" data-i18n="c_h">Farmer <em>services</em></h2>
       <div class="cat-ctrl trk rv">
@@ -765,7 +760,7 @@ html.still .mf .w{color:var(--navy)}
 <!-- 5 · WHAT YOU CAN DO (two paths layout) -->
 <section class="paths" id="what" data-head="light" aria-labelledby="paths-h">
   <div class="wrap">
-    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="p_l">On the portal · two groups</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="rule trk"><span data-i18n="p_l">On the portal · two groups</span><i></i></div>
     <div class="paths-head">
       <h2 class="disp h2 rv-h" id="paths-h" data-i18n="p_h">Apply, <em>or look it up</em></h2>
       <p class="lead rv" data-i18n="p_p">Bhu Bharati brings land transactions and land information together. Sign in with Aadhaar to apply, or to look up the details of any land parcel.</p>
@@ -776,7 +771,7 @@ html.still .mf .w{color:var(--navy)}
     <div class="wrap">
       <div class="path-cards">
         <article class="pcard glass-l rv">
-          <div class="top"><span class="trk"><span class="x sm" aria-hidden="true"></span><span data-i18n="g1l">01 · Apply</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-reg"/></svg></span></div>
+          <div class="top"><span class="trk"><span data-i18n="g1l">01 · Apply</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-reg"/></svg></span></div>
           <h3 data-i18n="g1">Registrations and mutations</h3>
           <ul>
             <li data-i18n="g1a">Registration</li>
@@ -789,7 +784,7 @@ html.still .mf .w{color:var(--navy)}
           <a class="lnk" href="https://bhubharati.telangana.gov.in/CitizenAadhaarLogin"><span data-i18n="cit_login">Citizen login</span><span class="ar" aria-hidden="true">→</span></a>
         </article>
         <article class="pcard glass-l rv">
-          <div class="top"><span class="trk"><span class="x sm" aria-hidden="true"></span><span data-i18n="g2l">02 · Look up</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-info"/></svg></span></div>
+          <div class="top"><span class="trk"><span data-i18n="g2l">02 · Look up</span></span><span class="ring"><svg width="64" height="64" aria-hidden="true"><use href="#i-info"/></svg></span></div>
           <h3 data-i18n="g2">Information</h3>
           <ul>
             <li data-i18n="g2a">e-Challan</li>
@@ -811,7 +806,7 @@ html.still .mf .w{color:var(--navy)}
   <img class="bg" src="assets/img/hyderabad-skyline.jpg" alt="" width="1920" height="1280" loading="lazy">
   <div class="wrap why-grid">
     <div class="why-head">
-      <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="w_l">Initiatives</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+      <div class="rule trk"><span data-i18n="w_l">Initiatives</span><i></i></div>
       <h2 class="disp rv-h" id="why-h" data-i18n="w_h">A permanent solution <em>to land problems</em></h2>
       <p class="lead rv" data-i18n="w_p">Four initiatives of the Revenue Department under Bhu Bharati.</p>
     </div>
@@ -827,7 +822,7 @@ html.still .mf .w{color:var(--navy)}
 <!-- 7 · IN THE NEWS (news layout) -->
 <section class="news" id="news" data-head="light" aria-labelledby="news-h">
   <div class="wrap">
-    <div class="rule trk"><span class="x" aria-hidden="true"></span><span data-i18n="n_l">Testimonials &amp; gallery</span><i></i><span class="x sm" aria-hidden="true"></span></div>
+    <div class="rule trk"><span data-i18n="n_l">Testimonials &amp; gallery</span><i></i></div>
     <div class="news-head">
       <h2 class="disp h2 rv-h" id="news-h" data-i18n="n_h">Bhu Bharati <em>in the news</em></h2>
       <p class="lead rv" data-i18n="n_p">Press coverage from the launch of Bhu Bharati. Headlines are translated from Telugu; open a clipping to read it in full.</p>
